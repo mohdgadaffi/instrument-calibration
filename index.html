@@ -298,6 +298,43 @@
         </div>
       </div>
 
+      <!-- Environmental & Certificate Metadata Panel -->
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded text-xs font-bold bg-indigo-100 text-indigo-800">ISO/IEC 17025</span>
+            <h3 class="font-bold text-slate-800 text-sm">3. Maklumat Sijil & Rekod Keadaan Persekitaran</h3>
+          </div>
+          <span class="text-xs text-slate-500">Wajib diisi sebelum Eksport CSV atau Cetak Sijil</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Tarikh & Masa Ujian</label>
+            <input id="meta-datetime" type="datetime-local" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Pelajar / Juruteknik</label>
+            <input id="meta-student" type="text" placeholder="cth: Ahmad bin Ali" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Tag Instrumen / No. Siri</label>
+            <input id="meta-tag" type="text" placeholder="cth: PT-101 / SN-8842" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Suhu Bilik (°C)</label>
+            <input id="meta-temp" type="number" step="0.1" value="24.5" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Kelembapan Relatif (% RH)</label>
+            <input id="meta-rh" type="number" step="0.5" value="58.0" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Tekanan Atmosfera (mbar)</label>
+            <input id="meta-atm" type="number" step="0.1" value="1013.2" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+        </div>
+      </div>
+
       <!-- Table & Charts Section -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <!-- 5-Point Calibration Record Table -->
@@ -490,6 +527,23 @@ function changeInstrumentType() {
     document.getElementById('extra-param-input').value = inst.extra.val;
   } else {
     extraBox.classList.add('hidden');
+  }
+
+  const defaultTags = {
+    p_gauge: 'PG-101', p_tx: 'PT-101',
+    t_gauge: 'TG-201', t_rtd: 'TT-201A', t_tc: 'TT-201B',
+    l_gauge: 'LG-301', l_open: 'LT-301A', l_wet: 'LT-301B',
+    f_rota: 'FI-401', f_sqrt: 'FT-401A', f_lin: 'FT-401B',
+    v_ato: 'FCV-501A', v_atc: 'FCV-501B'
+  };
+  const tagEl = document.getElementById('meta-tag');
+  if (tagEl && defaultTags[inst.id]) tagEl.value = defaultTags[inst.id];
+
+  const dtEl = document.getElementById('meta-datetime');
+  if (dtEl && !dtEl.value) {
+    const now = new Date();
+    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+    dtEl.value = now.toISOString().slice(0, 16);
   }
 
   resetCalibration();
@@ -888,7 +942,24 @@ function updateChart(upErrs, downErrs, tol) {
 function exportCSV() {
   const inst = MODULES[state.module].instruments[state.instIndex];
   const store = ensureRecordStore();
-  let csv = `Instrumen,${inst.name}\nMod Rekod,${state.recordMode.toUpperCase()}\nHad Toleransi,±${inst.tol}%\n\n`;
+  const dtInput = document.getElementById('meta-datetime').value;
+  const nowStr = dtInput ? dtInput.replace('T', ' ') : new Date().toLocaleString('ms-MY').replace(/,/g, '');
+  const student = (document.getElementById('meta-student').value || 'Tidak Dinyatakan').replace(/,/g, ' ');
+  const tag = (document.getElementById('meta-tag').value || inst.id.toUpperCase()).replace(/,/g, ' ');
+  const ambTemp = document.getElementById('meta-temp').value || '24.5';
+  const ambRh = document.getElementById('meta-rh').value || '58.0';
+  const ambAtm = document.getElementById('meta-atm').value || '1013.2';
+
+  let csv = `SIJIL & REKOD KALIBRASI INSTRUMEN (INSTRUMENT & CALIBRATION)\n`;
+  csv += `Tarikh & Masa Ujian,${nowStr}\n`;
+  csv += `Nama Pelajar / Juruteknik,${student}\n`;
+  csv += `Tag Instrumen / No. Siri,${tag}\n`;
+  csv += `Jenis Instrumen,"${inst.name}"\n`;
+  csv += `Mod Rekod,${state.recordMode.toUpperCase()}\n`;
+  csv += `Had Toleransi,±${inst.tol}%\n`;
+  csv += `Suhu Bilik (°C),${ambTemp}\n`;
+  csv += `Kelembapan Relatif (% RH),${ambRh}\n`;
+  csv += `Tekanan Atmosfera (mbar),${ambAtm}\n\n`;
   csv += 'Titik (%),Input Rujukan,Bacaan Upscale,Bacaan Downscale\n';
   store[state.recordMode].forEach(r => {
     const ref = inst.min + (r.pct / 100) * (inst.max - inst.min);
@@ -898,7 +969,8 @@ function exportCSV() {
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
   const link = document.createElement('a');
   link.href = URL.createObjectURL(blob);
-  link.download = `Rekod_Kalibrasi_${inst.id}_${state.recordMode}.csv`;
+  const safeTag = tag.replace(/[^a-zA-Z0-9_-]/g, '_');
+  link.download = `Sijil_Kalibrasi_${safeTag}_${state.recordMode}.csv`;
   link.click();
 }
 
