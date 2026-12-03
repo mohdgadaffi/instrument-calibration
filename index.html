@@ -133,7 +133,7 @@
           <div>
             <div class="flex items-center justify-between mb-3">
               <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-violet-600 text-white">Penilaian Kendiri</span>
-              <span class="text-xs text-violet-300 font-mono-num">10 Soalan Dinamik</span>
+              <span class="text-xs text-violet-300 font-mono-num">Bank 21+ Soalan Dinamik</span>
             </div>
             <h3 class="text-lg font-bold">Kuiz & Latihan Pengiraan</h3>
             <p class="text-sm text-slate-300 mt-2">Uji kefahaman penukaran <strong>4–20 mA</strong>, <strong>% Span Error</strong>, <strong>RTD Pt100 / Type K</strong>, <strong>Wet Leg SG</strong>, <strong>Square Root Flow</strong> & <strong>Control Valve</strong> dengan penjanaan nombor rawak.</p>
@@ -865,56 +865,68 @@ function randInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 function buildQuestionBank(topic) {
   const bank = [];
 
-  // Q1: 4-20 mA Calculation from Process Value
+  // 1. 4-20 mA from Process Value (Elevated/Live Zero included)
   {
-    const urv = [6, 10, 16, 20, 25][randInt(0, 4)];
-    const pct = [20, 25, 40, 50, 60, 75, 80][randInt(0, 6)];
-    const pVal = (urv * pct) / 100;
+    const lrv = [0, 0, -50, 20][randInt(0, 3)];
+    const span = [100, 150, 200, 250, 400][randInt(0, 4)];
+    const urv = lrv + span;
+    const pct = [15, 20, 25, 35, 50, 65, 75, 80, 90][randInt(0, 8)];
+    const pVal = lrv + (span * pct) / 100;
     const ans = 4 + (pct / 100) * 16;
     bank.push({
       cat: '4_20ma',
       tag: 'Isyarat 4–20 mA',
-      q: `Sebuah Pressure Transmitter mempunyai julat kalibrasi <strong>0 – ${urv} bar</strong> (4–20 mA). Hitungkan arus output ideal (dalam <strong>mA</strong>) apabila tekanan proses sebenar ialah <strong>${pVal.toFixed(2)} bar</strong>.`,
+      q: `Sebuah pemancar tekanan mempunyai julat kalibrasi <strong>${lrv} hingga ${urv} bar</strong> (4–20 mA). Hitungkan arus output ideal (dalam <strong>mA</strong>) apabila tekanan proses sebenar ialah <strong>${pVal.toFixed(2)} bar</strong>.`,
       type: 'num',
       unit: 'mA',
       answer: parseFloat(ans.toFixed(2)),
       tol: 0.05,
-      work: `I = 4 + [ (${pVal.toFixed(2)} - 0) / (${urv} - 0) ] × 16 = 4 + (${pct/100} × 16) = <strong>${ans.toFixed(2)} mA</strong>`
+      work: `I = 4 + [ (${pVal.toFixed(2)} - (${lrv})) / (${urv} - (${lrv})) ] × 16 = 4 + (${(pct/100).toFixed(2)} × 16) = <strong>${ans.toFixed(2)} mA</strong>`
     });
   }
 
-  // Q2: Reverse 4-20 mA to Engineering Unit
+  // 2. Reverse 4-20 mA to Engineering Unit
   {
-    const lrv = 0;
-    const urv = [100, 200, 500, 1000][randInt(0, 3)];
-    const ma = [6.4, 7.2, 8.8, 10.4, 13.6, 15.2, 16.8, 18.4][randInt(0, 7)];
+    const lrv = [0, 0, 10][randInt(0, 2)];
+    const span = [100, 200, 500, 800, 1000][randInt(0, 4)];
+    const urv = lrv + span;
+    const ma = [5.6, 6.4, 7.2, 8.8, 10.4, 13.6, 15.2, 16.8, 18.4, 19.2][randInt(0, 9)];
     const frac = (ma - 4) / 16;
-    const ans = lrv + frac * (urv - lrv);
+    const ans = lrv + frac * span;
     bank.push({
       cat: '4_20ma',
       tag: 'Penukaran Songsang mA',
-      q: `Bilik kawalan (DCS) menerima isyarat <strong>${ma.toFixed(1)} mA</strong> daripada sebuah pemancar berjulat <strong>0 – ${urv} kPa</strong>. Berapakah bacaan tekanan proses yang sedang diukur (dalam <strong>kPa</strong>)?`,
+      q: `Bilik kawalan (DCS) menerima isyarat <strong>${ma.toFixed(1)} mA</strong> daripada sebuah pemancar berjulat <strong>${lrv} – ${urv} kPa</strong>. Berapakah bacaan tekanan proses yang sedang diukur (dalam <strong>kPa</strong>)?`,
       type: 'num',
       unit: 'kPa',
       answer: parseFloat(ans.toFixed(1)),
       tol: 0.5,
-      work: `P = [ (${ma.toFixed(1)} - 4) / 16 ] × ${urv} = ${frac.toFixed(3)} × ${urv} = <strong>${ans.toFixed(1)} kPa</strong>`
+      work: `P = ${lrv} + [ (${ma.toFixed(1)} - 4) / 16 ] × ${span} = ${lrv} + (${frac.toFixed(3)} × ${span}) = <strong>${ans.toFixed(1)} kPa</strong>`
     });
   }
 
-  // Q3: % Span Error Calculation
+  // 3. % Span Error Calculation (mA)
   {
-    const ideal = [8.00, 12.00, 16.00][randInt(0, 2)];
-    const errSteps = [-0.16, -0.12, 0.12, 0.16, 0.24][randInt(0, 4)];
+    const ideal = [4.00, 8.00, 12.00, 16.00, 20.00][randInt(0, 4)];
+    const errSteps = [-0.24, -0.16, -0.08, 0.08, 0.12, 0.16, 0.24, 0.32][randInt(0, 7)];
     const actual = ideal + errSteps;
     const errPct = ((actual - ideal) / 16) * 100;
     bank.push({
       cat: '4_20ma',
       tag: 'Analisis Ralat (% Span)',
-      q: `Pada titik ujian 50%, output ideal pemancar ialah <strong>${ideal.toFixed(2)} mA</strong>, tetapi multimeter mengukur bacaan sebenar <strong>${actual.toFixed(2)} mA</strong>. Hitungkan <strong>Ralat (% Span)</strong> bagi titik tersebut.`,
+      q: `Pada titik ujian kalibrasi, output ideal pemancar ialah <strong>${ideal.toFixed(2)} mA</strong>, tetapi multimeter mengukur bacaan sebenar <strong>${actual.toFixed(2)} mA</strong>. Hitungkan <strong>Ralat (% Span)</strong> bagi titik tersebut.`,
       type: 'num',
       unit: '% Span',
       answer: parseFloat(errPct.toFixed(2)),
@@ -923,9 +935,64 @@ function buildQuestionBank(topic) {
     });
   }
 
-  // Q4: RTD Pt100 Resistance (IEC 60751)
+  // 4. Local Gauge % Span Error Calculation
   {
-    const temp = [0, 50, 100, 150, 200][randInt(0, 4)];
+    const urv = [10, 16, 20, 40][randInt(0, 3)];
+    const ideal = urv * 0.5;
+    const diff = [-0.3, -0.2, 0.15, 0.25, 0.4][randInt(0, 4)];
+    const actual = ideal + diff;
+    const errPct = (diff / urv) * 100;
+    bank.push({
+      cat: '4_20ma',
+      tag: 'Ralat Tolok Analog',
+      q: `Sebuah <em>Bourdon Tube Pressure Gauge</em> berjulat <strong>0 – ${urv} bar</strong> diuji pada titik tengah <strong>${ideal.toFixed(1)} bar</strong>. Jarum tolok menunjukkan bacaan <strong>${actual.toFixed(2)} bar</strong>. Hitungkan <strong>Ralat (% Span)</strong> tolok tersebut.`,
+      type: 'num',
+      unit: '% Span',
+      answer: parseFloat(errPct.toFixed(2)),
+      tol: 0.05,
+      work: `Ralat (% Span) = [ (${actual.toFixed(2)} - ${ideal.toFixed(1)}) / ${urv} ] × 100% = <strong>${errPct >= 0 ? '+' : ''}${errPct.toFixed(2)}%</strong>`
+    });
+  }
+
+  // 5. Concept MCQ: Live Zero 4 mA
+  {
+    bank.push({
+      cat: '4_20ma',
+      tag: 'Konsep Live Zero',
+      q: `Mengapakah piawaian isyarat arus pemancar industri menggunakan <strong>4 mA</strong> sebagai titik sifar (0% julat) dan bukannya <strong>0 mA</strong>?`,
+      type: 'mcq',
+      options: [
+        'Untuk membolehkan sistem kawalan membezakan antara bacaan proses 0% yang sah (4 mA) dengan kerosakan wayar putus atau kegagalan kuasa (0 mA)',
+        'Kerana wayar kuprum tidak dapat mengalirkan arus elektrik di bawah 4 mA',
+        'Untuk mengelakkan pemancar menjadi terlalu panas semasa operasi berterusan',
+        'Kerana multimeter digital hanya boleh membaca arus bermula dari 4 mA'
+      ],
+      answerIdx: 0,
+      work: `Isyarat 4 mA dikenali sebagai <em>Live Zero</em>; jika isyarat jatuh kepada 0 mA, PLC/DCS serta-merta mengesan kerosakan litar terbuka (<em>open loop fault</em>).`
+    });
+  }
+
+  // 6. Concept MCQ: Zero vs Span Error
+  {
+    bank.push({
+      cat: '4_20ma',
+      tag: 'Ralat Zero vs Span',
+      q: `Semasa ujian 5-titik (0% hingga 100%), kesemua titik menunjukkan ralat malar sebanyak <strong>+1.50% Span</strong> dari titik 0% sehingga titik 100%. Jenis ralat apakah yang berlaku?`,
+      type: 'mcq',
+      options: [
+        'Ralat Anjakan Sifar (Zero Shift / Zero Error)',
+        'Ralat Kecerunan (Span Error)',
+        'Ralat Histerisis (Hysteresis Error)',
+        'Ralat Ketidaklinearan (Non-Linearity)'
+      ],
+      answerIdx: 0,
+      work: `Anjakan nilai yang seragam dan selari pada keseluruhan julat ukuran dari 0% hingga 100% ialah <strong>Zero Shift</strong>.`
+    });
+  }
+
+  // 7. RTD Pt100 Resistance (IEC 60751)
+  {
+    const temp = [0, 25, 50, 75, 100, 125, 150, 175, 200][randInt(0, 8)];
     const ohms = 100 * (1 + 3.9083e-3 * temp - 5.775e-7 * temp * temp);
     bank.push({
       cat: 'temp',
@@ -939,7 +1006,39 @@ function buildQuestionBank(topic) {
     });
   }
 
-  // Q5: Thermocouple Type K & CJC Concept
+  // 8. RTD Pt100 Reverse Temperature Estimation
+  {
+    const temp = [40, 60, 80, 120, 160, 180][randInt(0, 5)];
+    const ohms = 100 * (1 + 3.9083e-3 * temp - 5.775e-7 * temp * temp);
+    bank.push({
+      cat: 'temp',
+      tag: 'Pengiraan Suhu RTD',
+      q: `Multimeter mengukur rintangan tepat <strong>${ohms.toFixed(2)} Ω</strong> merentasi sebuah sensor <strong>RTD Pt100</strong> (α ≈ 0.385 Ω/°C). Berapakah suhu yang sedang dikesan oleh sensor tersebut (dalam <strong>°C</strong>)?`,
+      type: 'num',
+      unit: '°C',
+      answer: temp,
+      tol: 0.8,
+      work: `T ≈ (${ohms.toFixed(2)} - 100.00) / 0.385 ≈ <strong>${temp} °C</strong>`
+    });
+  }
+
+  // 9. Thermocouple Type K mV with CJC 25°C
+  {
+    const tHot = [100, 200, 300, 400, 500, 600, 750][randInt(0, 6)];
+    const mv = (tHot - 25) * 0.0406;
+    bank.push({
+      cat: 'temp',
+      tag: 'Voltan Thermocouple Type K',
+      q: `Sebuah <strong>Thermocouple Type K</strong> (kepekaan ≈ 0.0406 mV/°C) mempunyai suhu simpang rujukan bilik (<strong>CJC = 25 °C</strong>). Berapakah voltan terhasil (dalam <strong>mV</strong>) apabila hujung panas berada pada <strong>${tHot} °C</strong>?`,
+      type: 'num',
+      unit: 'mV',
+      answer: parseFloat(mv.toFixed(2)),
+      tol: 0.15,
+      work: `E = 0.0406 × (${tHot} - 25) = 0.0406 × ${tHot - 25} = <strong>${mv.toFixed(2)} mV</strong>`
+    });
+  }
+
+  // 10. Thermocouple Type K & CJC Concept MCQ
   {
     bank.push({
       cat: 'temp',
@@ -957,10 +1056,28 @@ function buildQuestionBank(topic) {
     });
   }
 
-  // Q6: Level Hydrostatic Pressure with Specific Gravity (SG)
+  // 11. RTD 3-Wire Configuration MCQ
   {
-    const height = [1500, 2000, 2500, 3000][randInt(0, 3)];
-    const sg = [0.80, 0.85, 0.90, 1.20][randInt(0, 3)];
+    bank.push({
+      cat: 'temp',
+      tag: 'Pendawaian RTD 3-Wayar',
+      q: `Apakah tujuan utama penggunaan konfigurasi <strong>3-wayar (3-wire)</strong> pada sensor industri <strong>RTD Pt100</strong> berbanding konfigurasi 2-wayar?`,
+      type: 'mcq',
+      options: [
+        'Untuk membatalkan/mengkompensasi rintangan kabel penyambung (lead wire resistance) supaya bacaan suhu tidak menyimpang',
+        'Untuk membekalkan voltan tiga fasa kepada elemen platinum',
+        'Untuk menukar RTD kepada Thermocouple Type K secara automatik',
+        'Untuk mengurangkan julat suhu maksimum sensor'
+      ],
+      answerIdx: 0,
+      work: `Wayar ketiga membolehkan litar jambatan pemancar mengukur rintangan kabel secara berasingan dan menolaknya daripada rintangan jumlah sensor.`
+    });
+  }
+
+  // 12. Level Hydrostatic Pressure with Specific Gravity (SG)
+  {
+    const height = [1200, 1500, 2000, 2500, 3000][randInt(0, 4)];
+    const sg = [0.75, 0.80, 0.85, 0.90, 1.15, 1.25][randInt(0, 5)];
     const pHidro = height * sg;
     bank.push({
       cat: 'level_flow',
@@ -974,9 +1091,9 @@ function buildQuestionBank(topic) {
     });
   }
 
-  // Q7: Closed Wet Leg Level DP
+  // 13. Closed Wet Leg Level DP
   {
-    const wetLeg = [2000, 2200, 2500][randInt(0, 2)];
+    const wetLeg = [1800, 2000, 2200, 2500, 3000][randInt(0, 4)];
     bank.push({
       cat: 'level_flow',
       tag: 'Closed Wet Leg DP',
@@ -989,14 +1106,14 @@ function buildQuestionBank(topic) {
     });
   }
 
-  // Q8: Orifice Plate Square Root Flow Relationship
+  // 14. Orifice Plate Linear DP mA Output
   {
-    const qPct = [25, 50, 75, 80][randInt(0, 3)];
+    const qPct = [20, 25, 40, 50, 60, 75, 80][randInt(0, 6)];
     const dpPct = (qPct / 100) * (qPct / 100) * 100;
     const maLin = 4 + (dpPct / 100) * 16;
     bank.push({
       cat: 'level_flow',
-      tag: 'Aliran Orifice (SQRT)',
+      tag: 'Aliran Orifice (Linear ΔP)',
       q: `Kadar aliran melalui <em>Orifice Plate</em> berada pada <strong>${qPct}%</strong> daripada julat maksimum. Jika pemancar DP beroperasi dalam <strong>Mod Linear ΔP</strong> (tanpa pengekstrakan punca kuasa dua), berapakah arus output pemancar (dalam <strong>mA</strong>)?`,
       type: 'num',
       unit: 'mA',
@@ -1006,51 +1123,144 @@ function buildQuestionBank(topic) {
     });
   }
 
-  // Q9: Control Valve I/P Conversion & Fail-Safe Action
+  // 15. Reverse Flow Calculation from Linear DP mA
   {
-    const ma = [8, 12, 16][randInt(0, 2)];
+    const ma = [5.00, 8.00, 13.00][randInt(0, 2)];
+    const dpFrac = (ma - 4) / 16;
+    const qPct = Math.sqrt(dpFrac) * 100;
+    const qMax = [100, 200, 400][randInt(0, 2)];
+    const qActual = (qPct / 100) * qMax;
+    bank.push({
+      cat: 'level_flow',
+      tag: 'Pengekstrakan Punca Kuasa Dua',
+      q: `Sebuah <em>DP Flow Transmitter</em> (Mod Linear ΔP) bagi paip berkapasiti maksimum <strong>${qMax} m³/h</strong> menghantar isyarat <strong>${ma.toFixed(2)} mA</strong> ke PLC. Hitungkan kadar aliran sebenar (dalam <strong>m³/h</strong>) selepas PLC melakukan pengekstrakan punca kuasa dua (Q ∝ √ΔP).`,
+      type: 'num',
+      unit: 'm³/h',
+      answer: parseFloat(qActual.toFixed(1)),
+      tol: 0.5,
+      work: `ΔP_frac = (${ma.toFixed(2)} - 4)/16 = ${dpFrac.toFixed(4)}. Q_frac = √${dpFrac.toFixed(4)} = ${(qPct/100).toFixed(2)} (${qPct.toFixed(0)}%). Q = ${(qPct/100).toFixed(2)} × ${qMax} = <strong>${qActual.toFixed(1)} m³/h</strong>`
+    });
+  }
+
+  // 16. Double Square Root Mistake MCQ
+  {
+    bank.push({
+      cat: 'level_flow',
+      tag: 'Kesilapan Pentauliahan Aliran',
+      q: `Apakah yang akan berlaku kepada bacaan kadar aliran di skrin bilik kawalan sekiranya fungsi <strong>Square Root Extraction</strong> diaktifkan pada <strong>KEDUA-DUA</strong> pemancar DP dan blok input PLC secara serentak?`,
+      type: 'mcq',
+      options: [
+        'Bacaan aliran menjadi tidak tepat (terlampau tinggi pada aliran rendah) kerana isyarat telah dipunca-kuasa-duakan sebanyak dua kali (Q^(1/4))',
+        'Bacaan aliran menjadi dua kali ganda lebih jitu dan stabil',
+        'Pemancar DP akan terpadam secara automatik akibat beban lampau',
+        'Tiada sebarang kesan kerana PLC akan mengabaikan tetapan pemancar'
+      ],
+      answerIdx: 0,
+      work: `Pengekstrakan punca kuasa dua hanya boleh diaktifkan pada <strong>SATU</strong> peringkat sahaja (sama ada di pemancar atau di PLC/DCS).`
+    });
+  }
+
+  // 17. Control Valve I/P Conversion
+  {
+    const ma = [6, 8, 10, 12, 14, 16, 18][randInt(0, 6)];
     const psi = 3 + ((ma - 4) / 16) * 12;
     bank.push({
       cat: 'valve_iso',
-      tag: 'Control Valve & I/P',
-      q: `Sebuah <em>I/P Transducer</em> (4–20 mA → 3–15 psi) menerima isyarat kawalan <strong>${ma} mA</strong> untuk menggerakkan injap jenis <strong>Air-to-Open (ATO)</strong>. Berapakah tekanan udara output I/P (dalam <strong>psi</strong>)?`,
+      tag: 'Penukaran I/P Transducer',
+      q: `Sebuah <em>I/P Transducer</em> (4–20 mA → 3–15 psi) menerima isyarat kawalan <strong>${ma} mA</strong>. Hitungkan tekanan udara output pneumatik yang dihantar ke penggerak injap (dalam <strong>psi</strong>).`,
       type: 'num',
       unit: 'psi',
-      answer: parseFloat(psi.toFixed(1)),
+      answer: parseFloat(psi.toFixed(2)),
       tol: 0.1,
-      work: `P_I/P = 3 + [ (${ma} - 4) / 16 ] × 12 = 3 + (${((ma-4)/16).toFixed(2)} × 12) = <strong>${psi.toFixed(1)} psi</strong>`
+      work: `P_I/P = 3 + [ (${ma} - 4) / 16 ] × 12 = 3 + (${((ma-4)/16).toFixed(3)} × 12) = <strong>${psi.toFixed(2)} psi</strong>`
     });
   }
 
-  // Q10: ISO/IEC 17025 Standard & Hysteresis
+  // 18. ATC Valve Stroke Calculation
   {
-    const upVal = 12.020;
-    const dnVal = 12.084;
+    const ma = [8, 12, 16][randInt(0, 2)];
+    const stroke = (1 - (ma - 4) / 16) * 100;
+    bank.push({
+      cat: 'valve_iso',
+      tag: 'Control Valve (ATC)',
+      q: `Sebuah <em>Control Valve</em> jenis <strong>Air-to-Close (ATC / Fail-Open)</strong> dikalibrasi untuk julat 4–20 mA (4 mA = 100% buka, 20 mA = 0% tutup). Berapakah peratus bukaan injap apabila menerima isyarat <strong>${ma} mA</strong>?`,
+      type: 'num',
+      unit: '%',
+      answer: parseFloat(stroke.toFixed(1)),
+      tol: 0.5,
+      work: `Bukaan ATC = [ 1 - (${ma} - 4)/16 ] × 100% = [ 1 - ${((ma-4)/16).toFixed(2)} ] × 100% = <strong>${stroke.toFixed(1)}%</strong>`
+    });
+  }
+
+  // 19. Dynamic Hysteresis Error Calculation
+  {
+    const baseMa = [8.000, 12.000, 16.000][randInt(0, 2)];
+    const upOffset = [-0.032, -0.016, 0.016, 0.024][randInt(0, 3)];
+    const dnOffset = [0.048, 0.064, 0.080, 0.096][randInt(0, 3)];
+    const upVal = baseMa + upOffset;
+    const dnVal = baseMa + dnOffset;
     const hyst = (Math.abs(upVal - dnVal) / 16) * 100;
     bank.push({
       cat: 'valve_iso',
-      tag: 'Histerisis & ISO 17025',
-      q: `Semasa ujian 5-titik pada pemancar 4–20 mA, bacaan menaik (<em>Upscale</em>) pada 50% ialah <strong>12.020 mA</strong> manakala bacaan menurun (<em>Downscale</em>) ialah <strong>12.084 mA</strong>. Hitungkan <strong>Ralat Histerisis (% Span)</strong> pada titik ini.`,
+      tag: 'Pengiraan Histerisis',
+      q: `Semasa ujian 5-titik pada pemancar 4–20 mA, bacaan menaik (<em>Upscale</em>) ialah <strong>${upVal.toFixed(3)} mA</strong> manakala bacaan menurun (<em>Downscale</em>) pada titik yang sama ialah <strong>${dnVal.toFixed(3)} mA</strong>. Hitungkan <strong>Ralat Histerisis (% Span)</strong>.`,
       type: 'num',
       unit: '% Span',
       answer: parseFloat(hyst.toFixed(2)),
-      tol: 0.03,
-      work: `Histerisis (% Span) = (|12.020 - 12.084| / 16) × 100% = (0.064 / 16) × 100% = <strong>${hyst.toFixed(2)}%</strong>`
+      tol: 0.04,
+      work: `Histerisis (% Span) = (|${upVal.toFixed(3)} - ${dnVal.toFixed(3)}| / 16) × 100% = (${Math.abs(upVal - dnVal).toFixed(3)} / 16) × 100% = <strong>${hyst.toFixed(2)}%</strong>`
     });
   }
 
-  if (topic === 'all') return bank;
+  // 20. Fail-Safe Reactor Cooling Valve MCQ
+  {
+    bank.push({
+      cat: 'valve_iso',
+      tag: 'Keselamatan Loji (Fail-Safe)',
+      q: `Anda perlu memilih jenis injap kawalan untuk mengawal bekalan <strong>air penyejuk ke dalam reaktor kimia eksotermik</strong> (membebaskan haba tinggi). Tindakan keselamatan manakah yang wajib dipilih sekiranya berlaku gangguan bekalan udara termampat?`,
+      type: 'mcq',
+      options: [
+        'Air-to-Close (ATC / Fail-Open) supaya injap terbuka penuh apabila tekanan udara hilang dan air penyejuk terus mengalir',
+        'Air-to-Open (ATO / Fail-Close) supaya injap tertutup rapat apabila tekanan udara hilang',
+        'Injap tanpa penggerak spring supaya kedudukannya kekal terkunci di tengah',
+        'Mana-mana jenis injap boleh digunakan tanpa mengira kesan kegagalan udara'
+      ],
+      answerIdx: 0,
+      work: `Untuk mengelakkan reaktor terlampau panas (<em>thermal runaway</em>) apabila bekalan udara terputus, injap penyejuk mesti gagal dalam keadaan terbuka penuh (<strong>ATC / Fail-Open</strong>).`
+    });
+  }
+
+  // 21. ISO/IEC 17025 Traceability & Environmental Records MCQ
+  {
+    bank.push({
+      cat: 'valve_iso',
+      tag: 'Piawaian ISO/IEC 17025',
+      q: `Manakah antara berikut merupakan syarat mandatori dalam sijil kalibrasi bertaraf dunia mengikut piawaian <strong>ISO/IEC 17025</strong>?`,
+      type: 'mcq',
+      options: [
+        'Kebolehkesanan alat rujukan (no. siri & tarikh luput), rekod keadaan persekitaran (suhu & %RH), ketidakpastian pengukuran (±U), serta rekod As-Found dan As-Left',
+        'Hanya merekodkan bacaan selepas pelarasan (As-Left) tanpa perlu menyatakan ralat asal',
+        'Menggunakan alat rujukan yang telah tamat tempoh sijil kalibrasinya asalkan masih berfungsi',
+        'Mengabaikan suhu bilik dan kelembapan kerana ia tidak memberi kesan kepada peralatan elektronik'
+      ],
+      answerIdx: 0,
+      work: `ISO/IEC 17025 mewajibkan kebolehkesanan metrologi yang sah, keadaan persekitaran ujian, pernyataan ketidakpastian pengukuran, serta perbandingan data <em>As-Found</em> dan <em>As-Left</em>.`
+    });
+  }
+
+  if (topic === 'all') {
+    return shuffleArray(bank).slice(0, 10);
+  }
   const filtered = bank.filter(item => item.cat === topic);
-  // If filtered by topic, generate extra variations so student gets a rich set
-  return filtered;
+  return shuffleArray(filtered);
 }
 
 function generateNewQuiz() {
   const topic = document.getElementById('quiz-topic-filter').value;
   let qs = buildQuestionBank(topic);
   if (topic !== 'all') {
-    // Generate 3 randomized rounds of the selected topic so there are 6–9 questions
-    qs = [...buildQuestionBank(topic), ...buildQuestionBank(topic), ...buildQuestionBank(topic)];
+    const round2 = buildQuestionBank(topic);
+    qs = shuffleArray([...qs, ...round2]).slice(0, 8);
   }
   quizState.questions = qs;
   quizState.graded = false;
@@ -1077,7 +1287,12 @@ function generateNewQuiz() {
           <span class="text-xs font-mono-num font-bold text-slate-600 bg-slate-100 px-2.5 py-2 rounded-lg border border-slate-200">${item.unit}</span>
         </div>`;
     } else {
-      inputHtml = `<div class="space-y-2">` + item.options.map((opt, oIdx) => `
+      const correctText = item.options[item.answerIdx];
+      const shuffledOpts = shuffleArray(item.options);
+      item.shuffledOptions = shuffledOpts;
+      item.shuffledAnswerIdx = shuffledOpts.indexOf(correctText);
+
+      inputHtml = `<div class="space-y-2">` + shuffledOpts.map((opt, oIdx) => `
         <label class="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs sm:text-sm">
           <input type="radio" name="q-radio-${idx}" value="${oIdx}" class="mt-0.5 accent-violet-600" />
           <span>${opt}</span>
@@ -1120,8 +1335,8 @@ function gradeQuiz() {
       const checked = document.querySelector(`input[name="q-radio-${idx}"]:checked`);
       if (checked) {
         const chosen = parseInt(checked.value, 10);
-        userText = item.options[chosen];
-        if (chosen === item.answerIdx) isCorrect = true;
+        userText = item.shuffledOptions[chosen];
+        if (chosen === item.shuffledAnswerIdx) isCorrect = true;
       }
     }
 
@@ -1175,24 +1390,16 @@ function exportQuizCSV() {
   const total = quizState.questions.length;
   const pct = total > 0 ? Math.round((quizState.score / total) * 100) : 0;
 
-  let csv = `SLIP KEPUTUSAN KUIZ PENILAIAN KENDIRI - INSTRUMENT & CALIBRATION
-`;
-  csv += `Tarikh & Masa,${nowStr}
-`;
-  csv += `Nama Pelajar,${sName}
-`;
-  csv += `No. Matrik / Kelas,${sId}
-`;
-  csv += `Skor Keseluruhan,${quizState.score} / ${total} (${pct}%)
-
-`;
-  csv += `No.,Topik,Jawapan Pelajar,Keputusan
-`;
+  let csv = `SLIP KEPUTUSAN KUIZ PENILAIAN KENDIRI - INSTRUMENT & CALIBRATION\n`;
+  csv += `Tarikh & Masa,${nowStr}\n`;
+  csv += `Nama Pelajar,${sName}\n`;
+  csv += `No. Matrik / Kelas,${sId}\n`;
+  csv += `Skor Keseluruhan,${quizState.score} / ${total} (${pct}%)\n\n`;
+  csv += `No.,Topik,Jawapan Pelajar,Keputusan\n`;
 
   quizState.questions.forEach((q, i) => {
     const cleanAns = (q.userAnswer || '').replace(/,/g, ' ');
-    csv += `${i + 1},"${q.tag}","${cleanAns}",${q.isCorrect ? 'BETUL' : 'SALAH'}
-`;
+    csv += `${i + 1},"${q.tag}","${cleanAns}",${q.isCorrect ? 'BETUL' : 'SALAH'}\n`;
   });
 
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
