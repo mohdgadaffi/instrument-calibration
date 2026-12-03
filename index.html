@@ -13,9 +13,13 @@
     input[type="range"] { accent-color: #0284c7; }
     @media print {
       .no-print { display: none !important; }
-      body { background: white; }
+      body { background: white !important; font-size: 11pt; }
       .print-only { display: block !important; }
-      input, select { border: none !important; background: transparent !important; padding: 0 !important; }
+      .screen-only { display: none !important; }
+      input, select { border: none !important; background: transparent !important; padding: 0 !important; font-weight: 600; }
+      .shadow-sm { box-shadow: none !important; }
+      .rounded-xl { border-radius: 4px !important; }
+      @page { size: A4 portrait; margin: 12mm; }
     }
   </style>
 </head>
@@ -50,10 +54,10 @@
       <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-2xl font-bold text-slate-800">Instrument & Calibration — Portal Makmal Digital</h2>
-          <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Dwi-Mod: Simulasi & Makmal Sebenar</span>
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Dwi-Mod + Auto-Simpan + Sijil A4 ISO/IEC 17025</span>
         </div>
         <p class="text-slate-600 mt-2 text-sm sm:text-base">
-          Pilih mana-mana modul pembolehubah proses di bawah untuk menjalankan latihan kalibrasi 5-titik (0%, 25%, 50%, 75%, 100%). Anda boleh bertukar antara <strong>Mod Simulasi Maya</strong> dan <strong>Mod Makmal Sebenar (Input Manual + Julat UUT Bebas)</strong> untuk merekodkan bacaan peralatan fizikal di bengkel.
+          Pilih mana-mana modul pembolehubah proses di bawah untuk menjalankan latihan kalibrasi 5-titik (0%, 25%, 50%, 75%, 100%). Menyokong <strong>Mod Simulasi Maya</strong> dan <strong>Mod Makmal Sebenar (Input Manual)</strong> dengan ciri auto-simpan pelayar, rumusan keseluruhan Lulus/Gagal, panduan SOP/formula pantas, serta cetakan sijil A4 bersepadu.
         </p>
       </div>
 
@@ -123,38 +127,57 @@
           <button onclick="switchModule('valve')" class="mt-5 w-full py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-semibold rounded-lg text-sm transition">Buka Makmal Control Valve →</button>
         </div>
 
-        <!-- Panduan Dwi-Mod -->
+        <!-- Panduan & Pengurusan Data -->
         <div class="bg-slate-800 text-white rounded-xl p-5 shadow-sm flex flex-col justify-between">
           <div>
-            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-700 text-sky-300">2 Pilihan Operasi Makmal</span>
-            <h3 class="text-lg font-bold mt-3">Simulasi vs. Makmal Sebenar</h3>
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-700 text-sky-300">Ciri Pintar Makmal</span>
+            <h3 class="text-lg font-bold mt-3">Auto-Simpan & Cetakan A4</h3>
             <ul class="text-xs text-slate-300 mt-2 space-y-1.5 list-disc list-inside">
-              <li><strong>Mod Simulasi Maya:</strong> Guna slider & pelaras Zero/Span digital untuk latihan maya.</li>
-              <li><strong>Mod Makmal Sebenar:</strong> Tetapkan julat sebenar peralatan (LRV/URV/Toleransi) dan taip terus bacaan <em>Multimeter / Gauge</em> fizikal ke dalam jadual!</li>
+              <li><strong>Auto-Simpan Pelayar:</strong> Semua data jadual & maklumat sijil disimpan automatik walaupun halaman dimuat semula.</li>
+              <li><strong>Cetakan Sijil A4 Lengkap:</strong> Mencetak kedua-dua jadual <em>As-Found</em> & <em>As-Left</em> beserta ruang tandatangan rasmi.</li>
             </ul>
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-700 text-xs text-slate-400">
-            Menjana Sijil Kalibrasi ISO/IEC 17025 (CSV & Cetak PDF)
-          </div>
+          <button onclick="resetAllSavedData()" class="mt-4 w-full py-2 rounded-lg bg-slate-700 hover:bg-rose-700 text-xs font-semibold text-slate-200 transition">
+            🗑️ Reset Semua Rekod Tersimpan
+          </button>
         </div>
       </div>
     </section>
 
     <!-- SIMULATOR & ACTUAL LAB WORKSPACE -->
-    <section id="view-simulator" class="hidden space-y-6">
+    <section id="view-simulator" class="hidden space-y-5">
+
+      <!-- PRINT-ONLY OFFICIAL CERTIFICATE HEADER -->
+      <div class="hidden print-only border-b-2 border-slate-800 pb-3 mb-4">
+        <div class="flex justify-between items-start">
+          <div>
+            <h1 id="print-org-title" class="text-lg font-bold uppercase tracking-wide text-slate-900">Makmal Kalibrasi Instrumen (JMTI)</h1>
+            <p class="text-xs text-slate-600">SIJIL KALIBRASI INSTRUMEN & KAWALAN PROSES (PIAWAIAN ISO/IEC 17025)</p>
+          </div>
+          <div class="text-right font-mono-num text-xs">
+            <div id="print-cert-no" class="font-bold text-sm">JMTI/CAL/2026/001</div>
+            <div id="print-page-no">Page 1 of 1</div>
+          </div>
+        </div>
+      </div>
+
       <!-- Header, Mode Switcher & Instrument Selector -->
       <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <span id="sim-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-800">TEKANAN</span>
-              <h2 id="sim-title" class="text-xl font-bold text-slate-800">Simulator Kalibrasi Tekanan</h2>
+              <h2 id="sim-title" class="text-xl font-bold text-slate-800">Kalibrasi Tekanan</h2>
+              <span id="autosave-badge" class="no-print px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">✓ Auto-Simpan Aktif</span>
             </div>
-            <p id="sim-subtitle" class="text-sm text-slate-500 mt-0.5">Pilih mod operasi (Simulasi atau Makmal Sebenar) dan jenis instrumen.</p>
+            <p id="sim-subtitle" class="text-sm text-slate-500 mt-0.5 no-print">Pilih mod operasi (Simulasi atau Makmal Sebenar) dan jenis instrumen.</p>
           </div>
 
-          <!-- Mode Switcher Pill -->
+          <!-- Mode Switcher & SOP Guide Button -->
           <div class="flex flex-wrap items-center gap-2 no-print">
+            <button onclick="openSopModal()" class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-bold transition">
+              📘 Panduan SOP & Formula
+            </button>
             <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-300 text-xs font-bold">
               <button id="mode-sim-btn" onclick="setAppMode('sim')" class="px-3.5 py-2 rounded-lg bg-sky-600 text-white shadow-sm transition">
                 🖥️ Mod Simulasi Maya
@@ -208,7 +231,7 @@
           <div>
             <h3 class="text-sm font-bold text-emerald-900">Mod Makmal Sebenar (Actual Lab Data Entry) Aktif</h3>
             <p class="text-xs text-emerald-800 mt-0.5">
-              Laraskan julat sebenar peralatan makmal anda (LRV, URV, Unit & Had Toleransi) di atas, kemudian terus <strong>taip bacaan sebenar (Naik & Turun)</strong> ke dalam jadual di bawah. Histerisis, Ralat Maksimum (%), Graf Ralat, dan Status LULUS/GAGAL akan dikira secara automatik.
+              Laraskan julat sebenar peralatan makmal anda (LRV, URV, Unit & Had Toleransi) di atas, kemudian terus <strong>taip bacaan sebenar (Naik & Turun)</strong> ke dalam jadual di bawah. Semua rekod disimpan secara automatik.
             </p>
           </div>
         </div>
@@ -218,7 +241,7 @@
       </div>
 
       <!-- SIMULATION-ONLY SECTION (Meters + Controls) -->
-      <div id="simulation-only-wrapper" class="space-y-6">
+      <div id="simulation-only-wrapper" class="space-y-5 no-print">
         <!-- Digital Meters & Visual Gauge Row -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <!-- Left: Reference Calibrator -->
@@ -283,7 +306,7 @@
         </div>
 
         <!-- Controls Panel -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 no-print">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <!-- Input Setpoints & Direction -->
           <div class="lg:col-span-7 bg-white rounded-xl p-5 shadow-sm border border-slate-200 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -368,15 +391,15 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 bg-slate-50 p-3 rounded-lg border border-slate-200">
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Nombor Sijil Unik (Certificate No.)</label>
-            <input id="meta-cert-no" type="text" value="JMTI/CAL/2026/001" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num font-bold text-sky-900 bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <input id="meta-cert-no" type="text" value="JMTI/CAL/2026/001" oninput="saveAllState()" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num font-bold text-sky-900 bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Penomboran Halaman (Page Control)</label>
-            <input id="meta-page-no" type="text" value="Page 1 of 1" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <input id="meta-page-no" type="text" value="Page 1 of 1" oninput="saveAllState()" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Makmal / Organisasi Pengeluar</label>
-            <input id="meta-org" type="text" value="Makmal Kalibrasi Instrumen (JMTI)" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <input id="meta-org" type="text" value="Makmal Kalibrasi Instrumen (JMTI)" oninput="saveAllState()" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
         </div>
 
@@ -384,23 +407,23 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Tarikh & Masa Ujian</label>
-            <input id="meta-datetime" type="datetime-local" onchange="updateNextCalDate()" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <input id="meta-datetime" type="datetime-local" onchange="updateNextCalDate(); saveAllState();" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Tarikh Kalibrasi Seterusnya (1 Thn)</label>
-            <input id="meta-nextdate" type="date" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <input id="meta-nextdate" type="date" onchange="saveAllState()" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Tag Instrumen UUT / No. Siri</label>
-            <input id="meta-tag" type="text" placeholder="cth: PT-101 / SN-8842" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <input id="meta-tag" type="text" placeholder="cth: PT-101 / SN-8842" oninput="saveAllState()" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Pelajar / Juruteknik</label>
-            <input id="meta-student" type="text" placeholder="cth: Ahmad bin Ali" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <input id="meta-student" type="text" placeholder="cth: Ahmad bin Ali" oninput="saveAllState()" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Disemak & Disahkan Oleh</label>
-            <input id="meta-verifier" type="text" placeholder="cth: Mohd Gadaffi bin Zamberi" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <input id="meta-verifier" type="text" placeholder="cth: Mohd Gadaffi bin Zamberi" oninput="saveAllState()" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
         </div>
 
@@ -408,47 +431,82 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 pt-1">
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Alat Rujukan & No. Siri (Std)</label>
-            <input id="meta-ref-sn" type="text" value="FLUKE-754-9021" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <input id="meta-ref-sn" type="text" value="FLUKE-754-9021" oninput="saveAllState()" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Tarikh Luput Alat Rujukan</label>
-            <input id="meta-ref-due" type="date" value="2027-06-30" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <input id="meta-ref-due" type="date" value="2027-06-30" onchange="saveAllState()" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Ketidakpastian (±U, k=2)</label>
-            <input id="meta-uncertainty" type="text" value="±0.05% Span" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <input id="meta-uncertainty" type="text" value="±0.05% Span" oninput="saveAllState()" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Suhu Bilik (°C)</label>
-            <input id="meta-temp" type="number" step="0.1" value="24.5" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <input id="meta-temp" type="number" step="0.1" value="24.5" onchange="saveAllState()" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Kelembapan (% RH)</label>
-            <input id="meta-rh" type="number" step="0.5" value="58.0" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <input id="meta-rh" type="number" step="0.5" value="58.0" onchange="saveAllState()" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Tekanan Atmosfera (mbar)</label>
-            <input id="meta-atm" type="number" step="0.1" value="1013.2" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <input id="meta-atm" type="number" step="0.1" value="1013.2" onchange="saveAllState()" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
         </div>
       </div>
 
-      <!-- Table & Charts Section -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- OVERALL CERTIFICATE SUMMARY BANNER -->
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 flex items-center justify-between">
+          <div>
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Keputusan As-Found</div>
+            <div id="sum-af-err" class="text-xs font-mono-num text-slate-700 mt-0.5">Ralat Maks: —</div>
+          </div>
+          <span id="sum-af-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-600">BELUM LENGKAP</span>
+        </div>
+
+        <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 flex items-center justify-between">
+          <div>
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Keputusan As-Left</div>
+            <div id="sum-al-err" class="text-xs font-mono-num text-slate-700 mt-0.5">Ralat Maks: —</div>
+          </div>
+          <span id="sum-al-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-600">BELUM LENGKAP</span>
+        </div>
+
+        <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 flex items-center justify-between">
+          <div>
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Histerisis Maks (As-Left)</div>
+            <div id="sum-al-hyst" class="text-sm font-bold font-mono-num text-slate-800 mt-0.5">—</div>
+          </div>
+          <span class="text-xs text-slate-400 font-mono-num">% Span</span>
+        </div>
+
+        <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 flex items-center justify-between">
+          <div>
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Status Akhir Sijil</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Decision Rule (ISO 17025)</div>
+          </div>
+          <span id="sum-overall-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-600">MENUNGGU DATA</span>
+        </div>
+      </div>
+
+      <!-- SCREEN-ONLY TABLE & CHARTS SECTION -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 screen-only">
         <!-- 5-Point Calibration Record Table -->
         <div class="lg:col-span-8 bg-white rounded-xl p-5 shadow-sm border border-slate-200">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div class="flex items-center gap-2">
               <h3 class="font-bold text-slate-800 text-sm">Jadual Rekod Kalibrasi 5-Titik</h3>
-              <div class="inline-flex rounded-lg border border-slate-300 overflow-hidden text-xs font-semibold no-print">
+              <div class="inline-flex rounded-lg border border-slate-300 overflow-hidden text-xs font-semibold">
                 <button id="tab-asfound" onclick="setRecordMode('asFound')" class="px-3 py-1 bg-slate-800 text-white">As-Found</button>
                 <button id="tab-asleft" onclick="setRecordMode('asLeft')" class="px-3 py-1 bg-white text-slate-600">As-Left</button>
               </div>
             </div>
-            <div class="flex gap-2 no-print">
+            <div class="flex gap-2">
               <button onclick="clearCurrentTable()" class="px-2.5 py-1 text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 rounded font-medium">Kosongkan</button>
               <button onclick="exportCSV()" class="px-2.5 py-1 text-xs bg-sky-600 hover:bg-sky-700 text-white rounded font-medium">Eksport Sijil CSV (Gabungan)</button>
-              <button onclick="window.print()" class="px-2.5 py-1 text-xs bg-slate-700 hover:bg-slate-800 text-white rounded font-medium">Cetak Sijil</button>
+              <button onclick="prepareAndPrint()" class="px-2.5 py-1 text-xs bg-slate-700 hover:bg-slate-800 text-white rounded font-medium">🖨️ Cetak Sijil A4</button>
             </div>
           </div>
 
@@ -485,6 +543,61 @@
         </div>
       </div>
 
+      <!-- PRINT-ONLY COMBINED AS-FOUND + AS-LEFT TABLES & SIGNATURES -->
+      <div class="hidden print-only space-y-4">
+        <div>
+          <h3 class="font-bold text-xs uppercase bg-slate-200 px-2 py-1 border border-slate-400">1. Rekod Data As-Found (Sebelum Pelarasan Kalibrasi)</h3>
+          <table class="w-full text-xs text-left border-collapse border border-slate-400">
+            <thead>
+              <tr class="bg-slate-100 border-b border-slate-400">
+                <th class="py-1 px-2 border-r border-slate-300">Titik</th>
+                <th class="py-1 px-2 border-r border-slate-300">Input Rujukan</th>
+                <th class="py-1 px-2 border-r border-slate-300">Output Ideal</th>
+                <th class="py-1 px-2 border-r border-slate-300">Naik (Up)</th>
+                <th class="py-1 px-2 border-r border-slate-300">Turun (Down)</th>
+                <th class="py-1 px-2 border-r border-slate-300">Histerisis (%)</th>
+                <th class="py-1 px-2 border-r border-slate-300">Ralat Maks (%)</th>
+                <th class="py-1 px-2">Status</th>
+              </tr>
+            </thead>
+            <tbody id="print-asfound-body" class="divide-y divide-slate-300 font-mono-num"></tbody>
+          </table>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-xs uppercase bg-slate-200 px-2 py-1 border border-slate-400">2. Rekod Data As-Left (Selepas Pelarasan Kalibrasi)</h3>
+          <table class="w-full text-xs text-left border-collapse border border-slate-400">
+            <thead>
+              <tr class="bg-slate-100 border-b border-slate-400">
+                <th class="py-1 px-2 border-r border-slate-300">Titik</th>
+                <th class="py-1 px-2 border-r border-slate-300">Input Rujukan</th>
+                <th class="py-1 px-2 border-r border-slate-300">Output Ideal</th>
+                <th class="py-1 px-2 border-r border-slate-300">Naik (Up)</th>
+                <th class="py-1 px-2 border-r border-slate-300">Turun (Down)</th>
+                <th class="py-1 px-2 border-r border-slate-300">Histerisis (%)</th>
+                <th class="py-1 px-2 border-r border-slate-300">Ralat Maks (%)</th>
+                <th class="py-1 px-2">Status</th>
+              </tr>
+            </thead>
+            <tbody id="print-asleft-body" class="divide-y divide-slate-300 font-mono-num"></tbody>
+          </table>
+        </div>
+
+        <!-- Physical Signature Block for Printed A4 Certificate -->
+        <div class="grid grid-cols-2 gap-8 pt-6 text-xs">
+          <div class="border-t border-slate-600 pt-1">
+            <div class="font-bold">Diuji & Dikalibrasi Oleh (Pelajar / Juruteknik):</div>
+            <div id="print-sig-student" class="mt-6 font-mono-num text-slate-800">Nama: ___________________________</div>
+            <div class="text-slate-500 mt-0.5">Tandatangan & Cop Rasmi</div>
+          </div>
+          <div class="border-t border-slate-600 pt-1">
+            <div class="font-bold">Disemak & Disahkan Oleh (Pensyarah / Penyelia):</div>
+            <div id="print-sig-verifier" class="mt-6 font-mono-num text-slate-800">Nama: ___________________________</div>
+            <div class="text-slate-500 mt-0.5">Tandatangan & Cop Rasmi</div>
+          </div>
+        </div>
+      </div>
+
       <!-- ISO/IEC 17025 Official Disclaimer & Endorsement Footer -->
       <div class="bg-slate-50 rounded-xl p-4 border border-slate-300 text-xs text-slate-600 space-y-1.5">
         <div class="flex flex-wrap items-center justify-between font-semibold text-slate-800">
@@ -499,17 +612,51 @@
 
   </main>
 
+  <!-- SOP & FORMULA MODAL -->
+  <div id="sop-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-xl border border-slate-200">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold text-amber-700 uppercase">Rujukan Pantas Makmal</span>
+          <h3 id="sop-modal-title" class="text-lg font-bold text-slate-800">Panduan SOP & Formula Kalibrasi</h3>
+        </div>
+        <button onclick="closeSopModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">✕</button>
+      </div>
+      <div id="sop-modal-body" class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700"></div>
+      <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 text-right rounded-b-2xl">
+        <button onclick="closeSopModal()" class="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold rounded-lg">Tutup Panduan</button>
+      </div>
+    </div>
+  </div>
+
   <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 no-print">
     Portal Makmal Kalibrasi Instrumen & Kawalan Proses — Piawaian Rekod ISO/IEC 17025
   </footer>
 
 <script>
 // ================= CONFIGURATION & STATE =================
+const STORAGE_KEY = 'ic_lab_portal_v1';
+
 const MODULES = {
   pressure: {
     badge: 'PEMBOLEHUBAH 1: TEKANAN',
     title: 'Kalibrasi Tekanan (Pressure)',
     subtitle: 'Bandingkan kalibrasi mekanikal Bourdon Tube Gauge dengan pemancar elektronik 4–20 mA.',
+    sopHtml: `
+      <div class="bg-sky-50 p-3.5 rounded-lg border border-sky-200">
+        <h4 class="font-bold text-sky-900 mb-1">Formula Penukaran 4–20 mA & Ralat (% Span)</h4>
+        <p class="font-mono-num text-xs">I_ideal (mA) = 4 + [ (P_input - LRV) / (URV - LRV) ] × 16</p>
+        <p class="font-mono-num text-xs mt-1">Ralat (% Span) = [ (Bacaan_Sebenar - Ideal) / Span ] × 100%</p>
+      </div>
+      <div>
+        <h4 class="font-bold text-slate-800 mb-1">Langkah Kerja Standard (SOP):</h4>
+        <ol class="list-decimal list-inside space-y-1 text-xs text-slate-600">
+          <li>Pastikan sistem tekanan bebas tekanan (0 bar) sebelum menyambung UUT ke <em>Deadweight Tester / Hand Pump</em>.</li>
+          <li>Rekod bacaan <strong>As-Found</strong> pada 5 titik (0%, 25%, 50%, 75%, 100%) secara menaik (Upscale) dan menurun (Downscale).</li>
+          <li>Laraskan <strong>ZERO</strong> pada 0% (4.000 mA) dan <strong>SPAN</strong> pada 100% (20.000 mA).</li>
+          <li>Ulang ujian 5-titik dan rekod ke dalam jadual <strong>As-Left</strong> sehingga semua titik lulus had toleransi.</li>
+        </ol>
+      </div>`,
     instruments: [
       { id: 'p_gauge', name: 'Bourdon Tube Pressure Gauge (Local Gauge, Tanpa Transmitter)', type: 'gauge', min: 0, max: 10, unit: 'bar', tol: 1.0, refModel: 'Deadweight Tester DWT-10' },
       { id: 'p_tx', name: 'Pressure Transmitter (4–20 mA Output)', type: 'tx', min: 0, max: 10, unit: 'bar', tol: 0.5, refModel: 'Fluke 754 + 750P06' }
@@ -519,6 +666,20 @@ const MODULES = {
     badge: 'PEMBOLEHUBAH 2: SUHU',
     title: 'Kalibrasi Suhu (Temperature)',
     subtitle: 'Ujian Dry-Block Calibrator bagi Bimetallic Dial Gauge, RTD Pt100, dan Thermocouple Type K.',
+    sopHtml: `
+      <div class="bg-amber-50 p-3.5 rounded-lg border border-amber-200">
+        <h4 class="font-bold text-amber-900 mb-1">Formula Sensor Suhu Piawai</h4>
+        <p class="font-mono-num text-xs">RTD Pt100 (IEC 60751): R(T) = 100 × (1 + A·T + B·T²) [100.00 Ω pada 0°C, 175.86 Ω pada 200°C]</p>
+        <p class="font-mono-num text-xs mt-1">Thermocouple Type K: E_mV ≈ 0.0406 × (T_hot - T_CJC) [0.00 mV pada suhu CJC 25°C]</p>
+      </div>
+      <div>
+        <h4 class="font-bold text-slate-800 mb-1">Langkah Kerja Standard (SOP):</h4>
+        <ol class="list-decimal list-inside space-y-1 text-xs text-slate-600">
+          <li>Masukkan probe sensor ke dalam telaga <em>Dry-Block Calibrator</em> dengan <em>insert sleeve</em> yang padan.</li>
+          <li>Tunggu suhu stabil pada setiap titik ujian (0%, 25%, 50%, 75%, 100%) sebelum merekod bacaan.</li>
+          <li>Perhatikan suhu bilik (°C) kerana ia mempengaruhi pampasan simpang sejuk (CJC) termokopel.</li>
+        </ol>
+      </div>`,
     instruments: [
       { id: 't_gauge', name: 'Bimetallic Temperature Gauge (Local Dial, Tanpa Transmitter)', type: 'gauge', min: 0, max: 200, unit: '°C', tol: 1.0, refModel: 'Fluke 9142 Dry-Well' },
       { id: 't_rtd', name: 'RTD Pt100 + Temp Transmitter (4–20 mA Output)', type: 'tx', min: 0, max: 200, unit: '°C', tol: 0.5, sensor: 'rtd', refModel: 'Fluke 9142 + Fluke 754' },
@@ -529,6 +690,20 @@ const MODULES = {
     badge: 'PEMBOLEHUBAH 3: PARAS',
     title: 'Kalibrasi Paras (Level & DP Transmitter)',
     subtitle: 'Meliputi Sight Glass Gauge dan DP Transmitter (Open Tank, Dry Leg, dan Wet Leg dengan SG).',
+    sopHtml: `
+      <div class="bg-emerald-50 p-3.5 rounded-lg border border-emerald-200">
+        <h4 class="font-bold text-emerald-900 mb-1">Formula Tekanan Hidrostatik & Wet Leg</h4>
+        <p class="font-mono-num text-xs">Open Tank: P_hidro (mmH₂O) = Paras (mm) × Specific Gravity (SG)</p>
+        <p class="font-mono-num text-xs mt-1">Closed Wet Leg: ΔP = (Paras × SG) - Tinggi_Wet_Leg (Memerlukan Zero Elevation)</p>
+      </div>
+      <div>
+        <h4 class="font-bold text-slate-800 mb-1">Langkah Kerja Standard (SOP):</h4>
+        <ol class="list-decimal list-inside space-y-1 text-xs text-slate-600">
+          <li>Sahkan nilai <strong>Specific Gravity (SG)</strong> bendalir proses sebelum mengira julat tekanan kalibrasi.</li>
+          <li>Untuk <em>Closed Wet Leg</em>, pastikan turus rujukan LP diisi penuh sebelum melaras Zero Elevation.</li>
+          <li>Uji 5-titik (0%–100%) dan sahkan tiada gelembung udara terperangkap pada tiub impuls.</li>
+        </ol>
+      </div>`,
     instruments: [
       { id: 'l_gauge', name: 'Sight Glass / Magnetic Level Gauge (Tanpa Transmitter)', type: 'gauge', min: 0, max: 2000, unit: 'mm', tol: 1.0, refModel: 'Steel Reference Tape 3m', extra: { label: 'Specific Gravity (SG)', val: 1.0 } },
       { id: 'l_open', name: 'DP Level Transmitter — Open Tank (4–20 mA Output)', type: 'tx', min: 0, max: 2000, unit: 'mm', tol: 0.5, leg: 'open', refModel: 'Fluke 754 + 750P04', extra: { label: 'Specific Gravity (SG)', val: 1.0 } },
@@ -539,6 +714,19 @@ const MODULES = {
     badge: 'PEMBOLEHUBAH 4: ALIRAN',
     title: 'Kalibrasi Aliran (Rotameter & DP Orifice)',
     subtitle: 'Pelajari hubungan kuasa dua (Q ∝ √ΔP) pada Orifice Plate berbanding bacaan terus Rotameter.',
+    sopHtml: `
+      <div class="bg-indigo-50 p-3.5 rounded-lg border border-indigo-200">
+        <h4 class="font-bold text-indigo-900 mb-1">Hubungan Kuasa Dua Orifice Plate (Bernoulli)</h4>
+        <p class="font-mono-num text-xs">ΔP = ΔP_max × (Q / Q_max)²  |  Q / Q_max = √(ΔP / ΔP_max)</p>
+        <p class="font-mono-num text-xs mt-1">Contoh pada 50% Aliran: ΔP = 25% (8.000 mA Mod Linear), Output SQRT = 50% (12.000 mA)</p>
+      </div>
+      <div>
+        <h4 class="font-bold text-slate-800 mb-1">Langkah Kerja Standard (SOP):</h4>
+        <ol class="list-decimal list-inside space-y-1 text-xs text-slate-600">
+          <li>Pastikan fungsi <strong>Square Root Extraction</strong> hanya diaktifkan pada SATU tempat sahaja (sama ada pada Pemancar DP atau pada PLC/DCS).</li>
+          <li>Gunakan jadual hubungan kuasa dua (0%, 6.25%, 25%, 56.25%, 100% ΔP) semasa menyuntik tekanan simulasi aliran.</li>
+        </ol>
+      </div>`,
     instruments: [
       { id: 'f_rota', name: 'Variable Area Flowmeter / Rotameter (Tanpa Transmitter)', type: 'gauge', min: 0, max: 100, unit: 'm³/h', tol: 1.5, refModel: 'Master Coriolis Meter' },
       { id: 'f_sqrt', name: 'DP Orifice Flowmeter — Mod Square Root (4–20 mA Output)', type: 'tx', min: 0, max: 100, unit: 'm³/h', tol: 0.5, flowMode: 'sqrt', refModel: 'Fluke 754 + 750P04' },
@@ -549,6 +737,19 @@ const MODULES = {
     badge: 'FINAL CONTROL ELEMENT',
     title: 'Kalibrasi Control Valve & I/P Transducer',
     subtitle: 'Penentukuran pergerakan valve stroke (0–100%) daripada isyarat kawalan 4–20 mA ke 3–15 psi.',
+    sopHtml: `
+      <div class="bg-rose-50 p-3.5 rounded-lg border border-rose-200">
+        <h4 class="font-bold text-rose-900 mb-1">Penukaran I/P & Tindakan Selamat (Fail-Safe)</h4>
+        <p class="font-mono-num text-xs">P_I/P (psi) = 3 + [ (I_input - 4) / 16 ] × 12 psi</p>
+        <p class="font-mono-num text-xs mt-1">ATO (Fail-Close): 4 mA = 0% Buka | ATC (Fail-Open): 4 mA = 100% Buka</p>
+      </div>
+      <div>
+        <h4 class="font-bold text-slate-800 mb-1">Langkah Kerja Standard (SOP):</h4>
+        <ol class="list-decimal list-inside space-y-1 text-xs text-slate-600">
+          <li>Sahkan tekanan bekalan udara (Air Supply Regulator) berada pada 20 psi sebelum menguji I/P Transducer.</li>
+          <li>Ukur pergerakan batang injap (<em>Valve Stroke</em>) pada titik 4, 8, 12, 16, dan 20 mA secara menaik dan menurun untuk mengesan geseran <em>packing (Stiction)</em>.</li>
+        </ol>
+      </div>`,
     instruments: [
       { id: 'v_ato', name: 'Pneumatic Control Valve — Air-to-Open / Fail-Close (4–20 mA → 0–100%)', type: 'valve', min: 4, max: 20, unit: 'mA', tol: 1.0, action: 'ATO', refModel: 'Fluke 754 + Dial Indicator', extra: { label: 'Stiction / Deadband (%)', val: 0.4 } },
       { id: 'v_atc', name: 'Pneumatic Control Valve — Air-to-Close / Fail-Open (4–20 mA → 100–0%)', type: 'valve', min: 4, max: 20, unit: 'mA', tol: 1.0, action: 'ATC', refModel: 'Fluke 754 + Dial Indicator', extra: { label: 'Stiction / Deadband (%)', val: 0.4 } }
@@ -557,7 +758,7 @@ const MODULES = {
 };
 
 let state = {
-  appMode: 'sim', // 'sim' or 'actual'
+  appMode: 'sim',
   module: 'portal',
   instIndex: 0,
   customMin: 0,
@@ -571,12 +772,131 @@ let state = {
   nonLin: 0,
   hysteresis: 0.25,
   recordMode: 'asFound',
-  records: {}
+  records: {},
+  meta: {}
 };
 
 let errorChart = null;
 const SETPOINTS = [0, 25, 50, 75, 100];
 
+// ================= LOCALSTORAGE AUTO-SAVE =================
+function saveAllState() {
+  try {
+    state.meta = {
+      certNo: document.getElementById('meta-cert-no').value,
+      pageNo: document.getElementById('meta-page-no').value,
+      org: document.getElementById('meta-org').value,
+      datetime: document.getElementById('meta-datetime').value,
+      nextdate: document.getElementById('meta-nextdate').value,
+      tag: document.getElementById('meta-tag').value,
+      student: document.getElementById('meta-student').value,
+      verifier: document.getElementById('meta-verifier').value,
+      refSn: document.getElementById('meta-ref-sn').value,
+      refDue: document.getElementById('meta-ref-due').value,
+      uncertainty: document.getElementById('meta-uncertainty').value,
+      temp: document.getElementById('meta-temp').value,
+      rh: document.getElementById('meta-rh').value,
+      atm: document.getElementById('meta-atm').value
+    };
+    const payload = {
+      appMode: state.appMode,
+      module: state.module,
+      instIndex: state.instIndex,
+      customMin: state.customMin,
+      customMax: state.customMax,
+      customUnit: state.customUnit,
+      customTol: state.customTol,
+      records: state.records,
+      meta: state.meta
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    syncCertFooter();
+  } catch (e) {
+    console.warn('Auto-save skipped:', e);
+  }
+}
+
+function loadSavedState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return false;
+    const saved = JSON.parse(raw);
+    if (saved.records) state.records = saved.records;
+    if (saved.meta) state.meta = saved.meta;
+    if (saved.appMode) state.appMode = saved.appMode;
+
+    // Restore meta inputs
+    const m = state.meta;
+    if (m.certNo) document.getElementById('meta-cert-no').value = m.certNo;
+    if (m.pageNo) document.getElementById('meta-page-no').value = m.pageNo;
+    if (m.org) document.getElementById('meta-org').value = m.org;
+    if (m.datetime) document.getElementById('meta-datetime').value = m.datetime;
+    if (m.nextdate) document.getElementById('meta-nextdate').value = m.nextdate;
+    if (m.tag) document.getElementById('meta-tag').value = m.tag;
+    if (m.student) document.getElementById('meta-student').value = m.student;
+    if (m.verifier) document.getElementById('meta-verifier').value = m.verifier;
+    if (m.refSn) document.getElementById('meta-ref-sn').value = m.refSn;
+    if (m.refDue) document.getElementById('meta-ref-due').value = m.refDue;
+    if (m.uncertainty) document.getElementById('meta-uncertainty').value = m.uncertainty;
+    if (m.temp) document.getElementById('meta-temp').value = m.temp;
+    if (m.rh) document.getElementById('meta-rh').value = m.rh;
+    if (m.atm) document.getElementById('meta-atm').value = m.atm;
+
+    if (saved.module && saved.module !== 'portal' && MODULES[saved.module]) {
+      switchModule(saved.module, true);
+      if (typeof saved.instIndex === 'number') {
+        document.getElementById('instrument-select').value = saved.instIndex;
+        changeInstrumentType(true);
+      }
+      if (typeof saved.customMin === 'number') {
+        state.customMin = saved.customMin;
+        document.getElementById('cfg-lrv').value = saved.customMin;
+      }
+      if (typeof saved.customMax === 'number') {
+        state.customMax = saved.customMax;
+        document.getElementById('cfg-urv').value = saved.customMax;
+      }
+      if (saved.customUnit) {
+        state.customUnit = saved.customUnit;
+        document.getElementById('cfg-unit').value = saved.customUnit;
+      }
+      if (typeof saved.customTol === 'number') {
+        state.customTol = saved.customTol;
+        document.getElementById('cfg-tol').value = saved.customTol;
+      }
+      setAppMode(state.appMode, true);
+      renderTable();
+      updateSimulation();
+      return true;
+    }
+  } catch (e) {
+    console.warn('Failed to load saved state:', e);
+  }
+  return false;
+}
+
+function resetAllSavedData() {
+  if (!confirm('Adakah anda pasti mahu memadam semua rekod kalibrasi yang tersimpan dalam pelayar ini?')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  state.records = {};
+  alert('Semua rekod tersimpan telah dikosongkan.');
+  location.reload();
+}
+
+// ================= SOP MODAL =================
+function openSopModal() {
+  const cfg = MODULES[state.module];
+  if (!cfg) return;
+  document.getElementById('sop-modal-title').textContent = `Panduan SOP & Formula — ${cfg.title}`;
+  document.getElementById('sop-modal-body').innerHTML = cfg.sopHtml;
+  document.getElementById('sop-modal').classList.remove('hidden');
+}
+
+function closeSopModal() {
+  document.getElementById('sop-modal').classList.add('hidden');
+}
+
+// ================= HELPERS =================
 function getActiveInst() {
   const base = MODULES[state.module].instruments[state.instIndex];
   return {
@@ -604,8 +924,8 @@ function ensureRecordStore() {
   return state.records[key];
 }
 
-// ================= APP MODE SWITCHING (SIM vs ACTUAL) =================
-function setAppMode(mode) {
+// ================= APP MODE SWITCHING =================
+function setAppMode(mode, skipSave = false) {
   state.appMode = mode;
   const simBtn = document.getElementById('mode-sim-btn');
   const actBtn = document.getElementById('mode-actual-btn');
@@ -624,6 +944,7 @@ function setAppMode(mode) {
     actBanner.classList.remove('hidden');
   }
   renderTable();
+  if (!skipSave) saveAllState();
 }
 
 function onRangeConfigChange() {
@@ -639,10 +960,11 @@ function onRangeConfigChange() {
 
   updateSimulation();
   renderTable();
+  saveAllState();
 }
 
 // ================= NAVIGATION =================
-function switchModule(mod) {
+function switchModule(mod, skipSave = false) {
   state.module = mod;
   document.querySelectorAll('.nav-btn').forEach(btn => {
     if (btn.dataset.mod === mod) {
@@ -655,6 +977,7 @@ function switchModule(mod) {
   if (mod === 'portal') {
     document.getElementById('view-portal').classList.remove('hidden');
     document.getElementById('view-simulator').classList.add('hidden');
+    if (!skipSave) saveAllState();
     return;
   }
 
@@ -676,7 +999,7 @@ function switchModule(mod) {
   });
 
   state.instIndex = 0;
-  changeInstrumentType();
+  changeInstrumentType(skipSave);
 }
 
 function updateNextCalDate() {
@@ -694,11 +1017,10 @@ function syncCertFooter() {
   document.getElementById('header-cert-ref').textContent = `${certNo} | ${pageNo}`;
 }
 
-function changeInstrumentType() {
+function changeInstrumentType(skipSave = false) {
   state.instIndex = parseInt(document.getElementById('instrument-select').value, 10);
   const baseInst = MODULES[state.module].instruments[state.instIndex];
 
-  // Sync range config inputs to instrument defaults
   state.customMin = baseInst.min;
   state.customMax = baseInst.max;
   state.customUnit = baseInst.unit;
@@ -725,21 +1047,23 @@ function changeInstrumentType() {
     f_rota: 'FI-401', f_sqrt: 'FT-401A', f_lin: 'FT-401B',
     v_ato: 'FCV-501A', v_atc: 'FCV-501B'
   };
-  const tagEl = document.getElementById('meta-tag');
-  if (tagEl && defaultTags[baseInst.id]) tagEl.value = defaultTags[baseInst.id];
 
-  const certEl = document.getElementById('meta-cert-no');
-  if (certEl) {
-    const year = new Date().getFullYear();
-    certEl.value = `JMTI/CAL/${year}/${(defaultTags[baseInst.id] || '001').replace('-', '')}`;
-    syncCertFooter();
+  if (!skipSave) {
+    const tagEl = document.getElementById('meta-tag');
+    if (tagEl && defaultTags[baseInst.id]) tagEl.value = defaultTags[baseInst.id];
+
+    const certEl = document.getElementById('meta-cert-no');
+    if (certEl) {
+      const year = new Date().getFullYear();
+      certEl.value = `JMTI/CAL/${year}/${(defaultTags[baseInst.id] || '001').replace('-', '')}`;
+    }
+
+    const refSnEl = document.getElementById('meta-ref-sn');
+    if (refSnEl && baseInst.refModel) refSnEl.value = `${baseInst.refModel} (SN-8821)`;
+
+    const uncEl = document.getElementById('meta-uncertainty');
+    if (uncEl) uncEl.value = baseInst.type === 'tx' ? '±0.05% Span' : '±0.20% Span';
   }
-
-  const refSnEl = document.getElementById('meta-ref-sn');
-  if (refSnEl && baseInst.refModel) refSnEl.value = `${baseInst.refModel} (SN-8821)`;
-
-  const uncEl = document.getElementById('meta-uncertainty');
-  if (uncEl) uncEl.value = baseInst.type === 'tx' ? '±0.05% Span' : '±0.20% Span';
 
   const dtEl = document.getElementById('meta-datetime');
   if (dtEl && !dtEl.value) {
@@ -749,13 +1073,12 @@ function changeInstrumentType() {
     updateNextCalDate();
   }
 
+  syncCertFooter();
   resetCalibration();
   renderTable();
   updateSimulation();
+  if (!skipSave) saveAllState();
 }
-
-document.getElementById('meta-cert-no').addEventListener('input', syncCertFooter);
-document.getElementById('meta-page-no').addEventListener('input', syncCertFooter);
 
 // ================= PHYSICS & SIMULATION MATH =================
 function calculatePhysics() {
@@ -978,7 +1301,7 @@ function injectRandomFault() {
   setRecordMode('asFound');
 }
 
-// ================= TABLE, MANUAL ENTRY & CHARTS =================
+// ================= TABLE, SUMMARY & PRINT =================
 function setRecordMode(mode) {
   state.recordMode = mode;
   document.getElementById('tab-asfound').className = mode === 'asFound'
@@ -1006,6 +1329,7 @@ function recordCurrentPoint() {
   else row.down = res.actualOut;
 
   renderTable();
+  saveAllState();
 }
 
 function onManualCellChange(pct, dir, rawVal) {
@@ -1015,6 +1339,7 @@ function onManualCellChange(pct, dir, rawVal) {
   const parsed = parseFloat(rawVal);
   row[dir] = isNaN(parsed) ? null : parsed;
   renderTable();
+  saveAllState();
 }
 
 function fillSampleActualData() {
@@ -1035,13 +1360,11 @@ function fillSampleActualData() {
       idealVal = inst.min + frac * (inst.max - inst.min);
     }
 
-    // Sample As-Found (slightly out of spec at top end)
     const afErrUp = (-0.4 + i * 0.28) / 100 * spanSize;
     const afErrDn = (-0.2 + i * 0.31) / 100 * spanSize;
     store.asFound[i].up = parseFloat((idealVal + afErrUp).toFixed(dec));
     store.asFound[i].down = parseFloat((idealVal + afErrDn).toFixed(dec));
 
-    // Sample As-Left (within tolerance)
     const alErrUp = (-0.05 + i * 0.03) / 100 * spanSize;
     const alErrDn = (0.02 + i * 0.03) / 100 * spanSize;
     store.asLeft[i].up = parseFloat((idealVal + alErrUp).toFixed(dec));
@@ -1049,12 +1372,14 @@ function fillSampleActualData() {
   });
 
   renderTable();
+  saveAllState();
 }
 
 function clearCurrentTable() {
   const store = ensureRecordStore();
   store[state.recordMode] = SETPOINTS.map(p => ({ pct: p, up: null, down: null }));
   renderTable();
+  saveAllState();
 }
 
 function computeRowMetrics(inst, row) {
@@ -1083,6 +1408,92 @@ function computeRowMetrics(inst, row) {
 
   const status = maxErr !== null ? (Math.abs(maxErr) <= inst.tol ? 'LULUS' : 'GAGAL') : '';
   return { refVal, idealVal, errUp, errDown, hystPct, maxErr, status };
+}
+
+function evaluateSetSummary(inst, rows) {
+  let recordedCount = 0;
+  let worstErr = 0;
+  let worstErrSigned = 0;
+  let maxHyst = 0;
+  let hasHyst = false;
+  let anyFail = false;
+
+  rows.forEach(r => {
+    const m = computeRowMetrics(inst, r);
+    if (m.maxErr !== null) {
+      recordedCount++;
+      if (Math.abs(m.maxErr) > worstErr) {
+        worstErr = Math.abs(m.maxErr);
+        worstErrSigned = m.maxErr;
+      }
+      if (m.status === 'GAGAL') anyFail = true;
+    }
+    if (m.hystPct !== null) {
+      hasHyst = true;
+      if (m.hystPct > maxHyst) maxHyst = m.hystPct;
+    }
+  });
+
+  return { recordedCount, worstErr, worstErrSigned, maxHyst, hasHyst, anyFail };
+}
+
+function updateOverallSummary() {
+  const inst = getActiveInst();
+  const store = ensureRecordStore();
+  const af = evaluateSetSummary(inst, store.asFound);
+  const al = evaluateSetSummary(inst, store.asLeft);
+
+  // As-Found Summary
+  const afBadge = document.getElementById('sum-af-badge');
+  const afErrEl = document.getElementById('sum-af-err');
+  if (af.recordedCount === 0) {
+    afErrEl.textContent = 'Ralat Maks: —';
+    afBadge.textContent = 'TIADA DATA';
+    afBadge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-600';
+  } else {
+    afErrEl.textContent = `Ralat Maks: ${af.worstErrSigned >= 0 ? '+' : ''}${af.worstErrSigned.toFixed(2)}%`;
+    if (af.anyFail) {
+      afBadge.textContent = 'GAGAL (OUT-OF-TOL)';
+      afBadge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800';
+    } else {
+      afBadge.textContent = 'LULUS';
+      afBadge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+    }
+  }
+
+  // As-Left Summary
+  const alBadge = document.getElementById('sum-al-badge');
+  const alErrEl = document.getElementById('sum-al-err');
+  const alHystEl = document.getElementById('sum-al-hyst');
+  const ovBadge = document.getElementById('sum-overall-badge');
+
+  if (al.recordedCount === 0) {
+    alErrEl.textContent = 'Ralat Maks: —';
+    alHystEl.textContent = '—';
+    alBadge.textContent = 'TIADA DATA';
+    alBadge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-600';
+    ovBadge.textContent = 'MENUNGGU AS-LEFT';
+    ovBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-600';
+  } else {
+    alErrEl.textContent = `Ralat Maks: ${al.worstErrSigned >= 0 ? '+' : ''}${al.worstErrSigned.toFixed(2)}%`;
+    alHystEl.textContent = al.hasHyst ? `${al.maxHyst.toFixed(2)}%` : '—';
+    if (al.anyFail) {
+      alBadge.textContent = 'GAGAL';
+      alBadge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800';
+      ovBadge.textContent = 'REJECT / GAGAL';
+      ovBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-600 text-white';
+    } else if (al.recordedCount < 5) {
+      alBadge.textContent = `LULUS (${al.recordedCount}/5)`;
+      alBadge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+      ovBadge.textContent = 'SEPARA LENGKAP';
+      ovBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-500 text-white';
+    } else {
+      alBadge.textContent = 'LULUS (5/5)';
+      alBadge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+      ovBadge.textContent = 'SIJIL LULUS (PASS)';
+      ovBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white';
+    }
+  }
 }
 
 function renderTable() {
@@ -1138,7 +1549,51 @@ function renderTable() {
   });
 
   updateChart(upErrs, downErrs, inst.tol);
+  updateOverallSummary();
 }
+
+function populatePrintTables() {
+  const inst = getActiveInst();
+  const store = ensureRecordStore();
+  const dec = inst.type === 'tx' ? 3 : 2;
+  const outUnit = inst.type === 'tx' ? 'mA' : (inst.type === 'valve' ? '%' : inst.unit);
+
+  document.getElementById('print-org-title').textContent = document.getElementById('meta-org').value || 'Makmal Kalibrasi Instrumen (JMTI)';
+  document.getElementById('print-cert-no').textContent = document.getElementById('meta-cert-no').value || 'JMTI/CAL/2026/001';
+  document.getElementById('print-page-no').textContent = document.getElementById('meta-page-no').value || 'Page 1 of 1';
+
+  const studentName = document.getElementById('meta-student').value.trim();
+  const verifierName = document.getElementById('meta-verifier').value.trim();
+  document.getElementById('print-sig-student').textContent = `Nama: ${studentName || '___________________________'}`;
+  document.getElementById('print-sig-verifier').textContent = `Nama: ${verifierName || '___________________________'}`;
+
+  ['asFound', 'asLeft'].forEach(modeKey => {
+    const tbody = document.getElementById(modeKey === 'asFound' ? 'print-asfound-body' : 'print-asleft-body');
+    tbody.innerHTML = '';
+    store[modeKey].forEach(row => {
+      const m = computeRowMetrics(inst, row);
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="py-1 px-2 border-r border-slate-300 font-bold">${row.pct}%</td>
+        <td class="py-1 px-2 border-r border-slate-300">${m.refVal.toFixed(2)} ${inst.unit}</td>
+        <td class="py-1 px-2 border-r border-slate-300">${m.idealVal.toFixed(dec)} ${outUnit}</td>
+        <td class="py-1 px-2 border-r border-slate-300">${row.up !== null ? row.up.toFixed(dec) : '—'}</td>
+        <td class="py-1 px-2 border-r border-slate-300">${row.down !== null ? row.down.toFixed(dec) : '—'}</td>
+        <td class="py-1 px-2 border-r border-slate-300">${m.hystPct !== null ? m.hystPct.toFixed(2) + '%' : '—'}</td>
+        <td class="py-1 px-2 border-r border-slate-300 font-bold">${m.maxErr !== null ? (m.maxErr >= 0 ? '+' : '') + m.maxErr.toFixed(2) + '%' : '—'}</td>
+        <td class="py-1 px-2 font-bold">${m.status || '—'}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  });
+}
+
+function prepareAndPrint() {
+  populatePrintTables();
+  window.print();
+}
+
+window.addEventListener('beforeprint', populatePrintTables);
 
 function updateChart(upErrs, downErrs, tol) {
   const ctx = document.getElementById('errorChart').getContext('2d');
@@ -1206,6 +1661,7 @@ function exportCSV() {
   const dec = inst.type === 'tx' ? 3 : 2;
   const outUnit = inst.type === 'tx' ? 'mA' : (inst.type === 'valve' ? '%' : inst.unit);
   const modeLabel = state.appMode === 'actual' ? 'MAKMAL SEBENAR (ACTUAL LAB)' : 'SIMULASI MAYA';
+  const overallStatus = document.getElementById('sum-overall-badge').textContent;
 
   const certNo = (document.getElementById('meta-cert-no').value || 'JMTI/CAL/2026/001').replace(/,/g, ' ');
   const pageNo = (document.getElementById('meta-page-no').value || 'Page 1 of 1').replace(/,/g, ' ');
@@ -1232,8 +1688,8 @@ function exportCSV() {
   csv += `Alat Rujukan (Traceability),${refSn},Tarikh Luput Alat Rujukan,${refDue}\n`;
   csv += `Had Toleransi UUT,±${inst.tol}% Span,Ketidakpastian Pengukuran (k=2),${uncertainty}\n`;
   csv += `Suhu Bilik (°C),${ambTemp},Kelembapan Relatif (% RH),${ambRh}\n`;
-  csv += `Tekanan Atmosfera (mbar),${ambAtm},Diuji Oleh (Pelajar/Juruteknik),${student}\n`;
-  csv += `Disemak & Disahkan Oleh,${verifier},Status Pematuhan,ISO/IEC 17025\n\n`;
+  csv += `Tekanan Atmosfera (mbar),${ambAtm},Keputusan Keseluruhan Sijil,${overallStatus}\n`;
+  csv += `Diuji Oleh (Pelajar/Juruteknik),${student},Disemak & Disahkan Oleh,${verifier}\n\n`;
 
   csv += `REKOD 1: DATA AS-FOUND (SEBELUM PELARASAN)\n`;
   csv += `Titik (%),Input Rujukan (${inst.unit}),Output Ideal (${outUnit}),Bacaan Naik (${outUnit}),Bacaan Turun (${outUnit}),Histerisis (%),Ralat Maks (%),Status\n`;
@@ -1260,7 +1716,9 @@ function exportCSV() {
 }
 
 // Init
-switchModule('portal');
+if (!loadSavedState()) {
+  switchModule('portal', true);
+}
 </script>
 </body>
 </html>
