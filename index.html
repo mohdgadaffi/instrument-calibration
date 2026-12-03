@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Instrument & Calibration — Interactive 5-Point Lab Simulator</title>
+  <title>Instrument & Calibration — Interactive 5-Point Lab Simulator (ISO/IEC 17025)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
@@ -14,6 +14,7 @@
     @media print {
       .no-print { display: none !important; }
       body { background: white; }
+      .print-only { display: block !important; }
     }
   </style>
 </head>
@@ -26,7 +27,7 @@
         <div class="w-9 h-9 rounded-lg bg-sky-500 flex items-center justify-center font-bold text-slate-950 text-lg">IC</div>
         <div>
           <h1 class="font-bold text-base sm:text-lg leading-tight">Instrument & Calibration</h1>
-          <p class="text-xs text-slate-400">Simulator Interaktif 5-Titik (Local Gauge & Transmitter 4–20 mA)</p>
+          <p class="text-xs text-slate-400">Simulator Interaktif 5-Titik (Local Gauge & Transmitter 4–20 mA | ISO/IEC 17025)</p>
         </div>
       </div>
       <nav class="flex flex-wrap gap-1.5 text-xs sm:text-sm font-medium" id="nav-tabs">
@@ -48,7 +49,7 @@
       <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
         <h2 class="text-2xl font-bold text-slate-800">Instrument & Calibration — Portal Makmal Digital</h2>
         <p class="text-slate-600 mt-1 text-sm sm:text-base">
-          Pilih mana-mana modul pembolehubah proses di bawah untuk menjalankan latihan kalibrasi 5-titik (0%, 25%, 50%, 75%, 100%). Setiap modul menyokong mod <strong>Tolok Tempatan (Local Gauge tanpa 4–20 mA)</strong> dan <strong>Pemancar Industri (Transmitter 4–20 mA)</strong>.
+          Pilih mana-mana modul pembolehubah proses di bawah untuk menjalankan latihan kalibrasi 5-titik (0%, 25%, 50%, 75%, 100%). Setiap modul menyokong mod <strong>Tolok Tempatan (Local Gauge tanpa 4–20 mA)</strong> dan <strong>Pemancar Industri (Transmitter 4–20 mA)</strong> lengkap dengan sijil kalibrasi ISO/IEC 17025.
         </p>
       </div>
 
@@ -127,11 +128,11 @@
               <li>Klik <strong>Jana Ralat Rawak</strong> untuk mencipta ralat <em>As-Found</em>.</li>
               <li>Uji dan rekod bacaan pada titik 0%, 25%, 50%, 75%, dan 100% (Upscale & Downscale).</li>
               <li>Laraskan tombol <strong>Zero</strong> (pada 0%) dan <strong>Span</strong> (pada 100%).</li>
-              <li>Tukar tab rekod kepada <strong>As-Left</strong>, ulang ujian, dan eksport CSV.</li>
+              <li>Tukar tab rekod kepada <strong>As-Left</strong>, ulang ujian, dan eksport Sijil CSV gabungan.</li>
             </ol>
           </div>
           <div class="mt-4 pt-3 border-t border-slate-700 text-xs text-slate-400">
-            Had Toleransi Piawai: ±0.50% Span (Transmitter) / ±1.00% Span (Local Gauge)
+            Mematuhi Rekod ISO/IEC 17025 (Traceability, Uncertainty & Decision Rule)
           </div>
         </div>
       </div>
@@ -298,39 +299,81 @@
         </div>
       </div>
 
-      <!-- Environmental & Certificate Metadata Panel -->
-      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 space-y-3">
+      <!-- ISO/IEC 17025 Environmental, Traceability & Certificate Metadata Panel -->
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
           <div class="flex items-center gap-2">
             <span class="px-2 py-0.5 rounded text-xs font-bold bg-indigo-100 text-indigo-800">ISO/IEC 17025</span>
-            <h3 class="font-bold text-slate-800 text-sm">3. Maklumat Sijil & Rekod Keadaan Persekitaran</h3>
+            <h3 class="font-bold text-slate-800 text-sm">3. Maklumat Sijil, Persekitaran & Kebolehkesanan (Traceability)</h3>
           </div>
-          <span class="text-xs text-slate-500">Wajib diisi sebelum Eksport CSV atau Cetak Sijil</span>
+          <span class="text-xs font-mono-num text-slate-500">Page 1 of 1 | Sijil Kalibrasi Rasmi</span>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+
+        <!-- Row 0: Certificate Number & Page Control -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 bg-slate-50 p-3 rounded-lg border border-slate-200">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Nombor Sijil Unik (Certificate No.)</label>
+            <input id="meta-cert-no" type="text" value="JMTI/CAL/2026/001" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num font-bold text-sky-900 bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Penomboran Halaman (Page Control)</label>
+            <input id="meta-page-no" type="text" value="Page 1 of 1" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Makmal / Organisasi Pengeluar</label>
+            <input id="meta-org" type="text" value="Makmal Kalibrasi Instrumen (JMTI)" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+        </div>
+
+        <!-- Row 1: UUT & Personnel & Dates -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Tarikh & Masa Ujian</label>
-            <input id="meta-datetime" type="datetime-local" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <input id="meta-datetime" type="datetime-local" onchange="updateNextCalDate()" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Tarikh Kalibrasi Seterusnya (1 Thn)</label>
+            <input id="meta-nextdate" type="date" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Tag Instrumen UUT / No. Siri</label>
+            <input id="meta-tag" type="text" placeholder="cth: PT-101 / SN-8842" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Pelajar / Juruteknik</label>
             <input id="meta-student" type="text" placeholder="cth: Ahmad bin Ali" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Tag Instrumen / No. Siri</label>
-            <input id="meta-tag" type="text" placeholder="cth: PT-101 / SN-8842" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Disemak & Disahkan Oleh</label>
+            <input id="meta-verifier" type="text" placeholder="cth: Ts. Mohd Gadaffi" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+        </div>
+
+        <!-- Row 2: Reference Standard Traceability & Uncertainty & Environment -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 pt-1">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">No. Siri Alat Rujukan (Std)</label>
+            <input id="meta-ref-sn" type="text" value="FLUKE-754-9021" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Tarikh Luput Alat Rujukan</label>
+            <input id="meta-ref-due" type="date" value="2027-06-30" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Ketidakpastian (±U, k=2)</label>
+            <input id="meta-uncertainty" type="text" value="±0.05% Span" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Suhu Bilik (°C)</label>
-            <input id="meta-temp" type="number" step="0.1" value="24.5" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <input id="meta-temp" type="number" step="0.1" value="24.5" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Kelembapan Relatif (% RH)</label>
-            <input id="meta-rh" type="number" step="0.5" value="58.0" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Kelembapan (% RH)</label>
+            <input id="meta-rh" type="number" step="0.5" value="58.0" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Tekanan Atmosfera (mbar)</label>
-            <input id="meta-atm" type="number" step="0.1" value="1013.2" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <input id="meta-atm" type="number" step="0.1" value="1013.2" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
         </div>
       </div>
@@ -338,7 +381,7 @@
       <!-- Table & Charts Section -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <!-- 5-Point Calibration Record Table -->
-        <div class="lg:col-span-7 bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+        <div class="lg:col-span-8 bg-white rounded-xl p-5 shadow-sm border border-slate-200">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div class="flex items-center gap-2">
               <h3 class="font-bold text-slate-800 text-sm">Jadual Rekod Kalibrasi 5-Titik</h3>
@@ -349,8 +392,8 @@
             </div>
             <div class="flex gap-2 no-print">
               <button onclick="clearCurrentTable()" class="px-2.5 py-1 text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 rounded font-medium">Kosongkan</button>
-              <button onclick="exportCSV()" class="px-2.5 py-1 text-xs bg-sky-600 hover:bg-sky-700 text-white rounded font-medium">Eksport CSV</button>
-              <button onclick="window.print()" class="px-2.5 py-1 text-xs bg-slate-700 hover:bg-slate-800 text-white rounded font-medium">Cetak</button>
+              <button onclick="exportCSV()" class="px-2.5 py-1 text-xs bg-sky-600 hover:bg-sky-700 text-white rounded font-medium">Eksport Sijil CSV (Gabungan)</button>
+              <button onclick="window.print()" class="px-2.5 py-1 text-xs bg-slate-700 hover:bg-slate-800 text-white rounded font-medium">Cetak Sijil</button>
             </div>
           </div>
 
@@ -358,13 +401,14 @@
             <table class="w-full text-xs text-left border-collapse">
               <thead>
                 <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
-                  <th class="py-2 px-2.5">Titik</th>
-                  <th class="py-2 px-2.5">Input Rujukan</th>
-                  <th class="py-2 px-2.5">Output Ideal</th>
-                  <th class="py-2 px-2.5">Bacaan Naik (Up)</th>
-                  <th class="py-2 px-2.5">Bacaan Turun (Down)</th>
-                  <th class="py-2 px-2.5">Ralat Maks (%)</th>
-                  <th class="py-2 px-2.5">Status</th>
+                  <th class="py-2 px-2">Titik</th>
+                  <th class="py-2 px-2">Input Rujukan</th>
+                  <th class="py-2 px-2">Output Ideal</th>
+                  <th class="py-2 px-2">Naik (Up)</th>
+                  <th class="py-2 px-2">Turun (Down)</th>
+                  <th class="py-2 px-2">Histerisis (%)</th>
+                  <th class="py-2 px-2">Ralat Maks (%)</th>
+                  <th class="py-2 px-2">Status</th>
                 </tr>
               </thead>
               <tbody id="cal-table-body" class="divide-y divide-slate-200 font-mono-num"></tbody>
@@ -373,7 +417,7 @@
         </div>
 
         <!-- Live Error & Linearity Charts -->
-        <div class="lg:col-span-5 bg-white rounded-xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between">
+        <div class="lg:col-span-4 bg-white rounded-xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between">
           <div>
             <h3 class="font-bold text-slate-800 text-sm mb-2">Graf Profil Ralat (% Span Error)</h3>
             <div class="h-56">
@@ -385,12 +429,23 @@
           </p>
         </div>
       </div>
+
+      <!-- ISO/IEC 17025 Official Disclaimer & Endorsement Footer -->
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-300 text-xs text-slate-600 space-y-1.5">
+        <div class="flex flex-wrap items-center justify-between font-semibold text-slate-800">
+          <span>KENYATAAN PENAFIAN & PEMATUHAN (ISO/IEC 17025 DISCLAIMER)</span>
+          <span id="footer-cert-ref" class="font-mono-num text-slate-700">JMTI/CAL/2026/001 — Page 1 of 1</span>
+        </div>
+        <p id="disclaimer-text" class="leading-relaxed">
+          Keputusan kalibrasi yang direkodkan dalam sijil ini hanya merujuk kepada instrumen (Unit Under Test) yang dikenal pasti di atas pada tarikh, masa, dan keadaan persekitaran ujian yang dinyatakan sahaja. Sijil ini tidak boleh disalin semula secara separa tanpa kelulusan bertulis daripada makmal pengeluar.
+        </p>
+      </div>
     </section>
 
   </main>
 
   <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 no-print">
-    Portal Makmal Kalibrasi Instrumen & Kawalan Proses — Dibina untuk Pembelajaran Kejuruteraan Instrumentasi
+    Portal Makmal Kalibrasi Instrumen & Kawalan Proses — Piawaian Rekod ISO/IEC 17025
   </footer>
 
 <script>
@@ -401,8 +456,8 @@ const MODULES = {
     title: 'Simulator Kalibrasi Tekanan (Pressure)',
     subtitle: 'Bandingkan kalibrasi mekanikal Bourdon Tube Gauge dengan pemancar elektronik 4–20 mA.',
     instruments: [
-      { id: 'p_gauge', name: 'Bourdon Tube Pressure Gauge (0–10 bar, Tanpa Transmitter)', type: 'gauge', min: 0, max: 10, unit: 'bar', tol: 1.0 },
-      { id: 'p_tx', name: 'Pressure Transmitter (0–10 bar → 4–20 mA)', type: 'tx', min: 0, max: 10, unit: 'bar', tol: 0.5 }
+      { id: 'p_gauge', name: 'Bourdon Tube Pressure Gauge (0–10 bar, Tanpa Transmitter)', type: 'gauge', min: 0, max: 10, unit: 'bar', tol: 1.0, refModel: 'Deadweight Tester DWT-10' },
+      { id: 'p_tx', name: 'Pressure Transmitter (0–10 bar → 4–20 mA)', type: 'tx', min: 0, max: 10, unit: 'bar', tol: 0.5, refModel: 'Fluke 754 + 750P06' }
     ]
   },
   temperature: {
@@ -410,9 +465,9 @@ const MODULES = {
     title: 'Simulator Kalibrasi Suhu (Temperature)',
     subtitle: 'Ujian Dry-Block Calibrator bagi Bimetallic Dial Gauge, RTD Pt100, dan Thermocouple Type K.',
     instruments: [
-      { id: 't_gauge', name: 'Bimetallic Temperature Gauge (0–200 °C, Tanpa Transmitter)', type: 'gauge', min: 0, max: 200, unit: '°C', tol: 1.0 },
-      { id: 't_rtd', name: 'RTD Pt100 + Temp Transmitter (0–200 °C → 4–20 mA)', type: 'tx', min: 0, max: 200, unit: '°C', tol: 0.5, sensor: 'rtd' },
-      { id: 't_tc', name: 'Thermocouple Type K + Transmitter (0–800 °C → 4–20 mA)', type: 'tx', min: 0, max: 800, unit: '°C', tol: 0.5, sensor: 'tc' }
+      { id: 't_gauge', name: 'Bimetallic Temperature Gauge (0–200 °C, Tanpa Transmitter)', type: 'gauge', min: 0, max: 200, unit: '°C', tol: 1.0, refModel: 'Fluke 9142 Dry-Well' },
+      { id: 't_rtd', name: 'RTD Pt100 + Temp Transmitter (0–200 °C → 4–20 mA)', type: 'tx', min: 0, max: 200, unit: '°C', tol: 0.5, sensor: 'rtd', refModel: 'Fluke 9142 + Fluke 754' },
+      { id: 't_tc', name: 'Thermocouple Type K + Transmitter (0–800 °C → 4–20 mA)', type: 'tx', min: 0, max: 800, unit: '°C', tol: 0.5, sensor: 'tc', refModel: 'Fluke 9144 + Fluke 754' }
     ]
   },
   level: {
@@ -420,9 +475,9 @@ const MODULES = {
     title: 'Simulator Kalibrasi Paras (Level & DP Transmitter)',
     subtitle: 'Meliputi Sight Glass Gauge dan DP Transmitter (Open Tank, Dry Leg, dan Wet Leg dengan SG).',
     instruments: [
-      { id: 'l_gauge', name: 'Sight Glass / Magnetic Level Gauge (0–2000 mm, Tanpa Transmitter)', type: 'gauge', min: 0, max: 2000, unit: 'mm', tol: 1.0, extra: { label: 'Specific Gravity (SG)', val: 1.0 } },
-      { id: 'l_open', name: 'DP Level Transmitter — Open Tank (0–2000 mmH₂O → 4–20 mA)', type: 'tx', min: 0, max: 2000, unit: 'mm', tol: 0.5, leg: 'open', extra: { label: 'Specific Gravity (SG)', val: 1.0 } },
-      { id: 'l_wet', name: 'DP Level Transmitter — Closed Wet Leg (0–2000 mm → 4–20 mA)', type: 'tx', min: 0, max: 2000, unit: 'mm', tol: 0.5, leg: 'wet', extra: { label: 'Specific Gravity (SG)', val: 1.0 } }
+      { id: 'l_gauge', name: 'Sight Glass / Magnetic Level Gauge (0–2000 mm, Tanpa Transmitter)', type: 'gauge', min: 0, max: 2000, unit: 'mm', tol: 1.0, refModel: 'Steel Reference Tape 3m', extra: { label: 'Specific Gravity (SG)', val: 1.0 } },
+      { id: 'l_open', name: 'DP Level Transmitter — Open Tank (0–2000 mmH₂O → 4–20 mA)', type: 'tx', min: 0, max: 2000, unit: 'mm', tol: 0.5, leg: 'open', refModel: 'Fluke 754 + 750P04', extra: { label: 'Specific Gravity (SG)', val: 1.0 } },
+      { id: 'l_wet', name: 'DP Level Transmitter — Closed Wet Leg (0–2000 mm → 4–20 mA)', type: 'tx', min: 0, max: 2000, unit: 'mm', tol: 0.5, leg: 'wet', refModel: 'Fluke 754 + 750P04', extra: { label: 'Specific Gravity (SG)', val: 1.0 } }
     ]
   },
   flow: {
@@ -430,9 +485,9 @@ const MODULES = {
     title: 'Simulator Kalibrasi Aliran (Rotameter & DP Orifice)',
     subtitle: 'Pelajari hubungan kuasa dua (Q ∝ √ΔP) pada Orifice Plate berbanding bacaan terus Rotameter.',
     instruments: [
-      { id: 'f_rota', name: 'Variable Area Flowmeter / Rotameter (0–100 m³/h, Tanpa Transmitter)', type: 'gauge', min: 0, max: 100, unit: 'm³/h', tol: 1.5 },
-      { id: 'f_sqrt', name: 'DP Orifice Flowmeter — Mod Square Root (0–100 m³/h → 4–20 mA)', type: 'tx', min: 0, max: 100, unit: 'm³/h', tol: 0.5, flowMode: 'sqrt' },
-      { id: 'f_lin', name: 'DP Orifice Flowmeter — Mod Linear ΔP (0–2500 mmH₂O → 4–20 mA)', type: 'tx', min: 0, max: 100, unit: 'm³/h', tol: 0.5, flowMode: 'linear' }
+      { id: 'f_rota', name: 'Variable Area Flowmeter / Rotameter (0–100 m³/h, Tanpa Transmitter)', type: 'gauge', min: 0, max: 100, unit: 'm³/h', tol: 1.5, refModel: 'Master Coriolis Meter' },
+      { id: 'f_sqrt', name: 'DP Orifice Flowmeter — Mod Square Root (0–100 m³/h → 4–20 mA)', type: 'tx', min: 0, max: 100, unit: 'm³/h', tol: 0.5, flowMode: 'sqrt', refModel: 'Fluke 754 + 750P04' },
+      { id: 'f_lin', name: 'DP Orifice Flowmeter — Mod Linear ΔP (0–2500 mmH₂O → 4–20 mA)', type: 'tx', min: 0, max: 100, unit: 'm³/h', tol: 0.5, flowMode: 'linear', refModel: 'Fluke 754 + 750P04' }
     ]
   },
   valve: {
@@ -440,8 +495,8 @@ const MODULES = {
     title: 'Simulator Kalibrasi Control Valve & I/P Transducer',
     subtitle: 'Penentukuran pergerakan valve stroke (0–100%) daripada isyarat kawalan 4–20 mA ke 3–15 psi.',
     instruments: [
-      { id: 'v_ato', name: 'Pneumatic Control Valve — Air-to-Open / Fail-Close (4–20 mA → 0–100%)', type: 'valve', min: 4, max: 20, unit: 'mA', tol: 1.0, action: 'ATO', extra: { label: 'Stiction / Deadband (%)', val: 0.4 } },
-      { id: 'v_atc', name: 'Pneumatic Control Valve — Air-to-Close / Fail-Open (4–20 mA → 100–0%)', type: 'valve', min: 4, max: 20, unit: 'mA', tol: 1.0, action: 'ATC', extra: { label: 'Stiction / Deadband (%)', val: 0.4 } }
+      { id: 'v_ato', name: 'Pneumatic Control Valve — Air-to-Open / Fail-Close (4–20 mA → 0–100%)', type: 'valve', min: 4, max: 20, unit: 'mA', tol: 1.0, action: 'ATO', refModel: 'Fluke 754 + Dial Indicator', extra: { label: 'Stiction / Deadband (%)', val: 0.4 } },
+      { id: 'v_atc', name: 'Pneumatic Control Valve — Air-to-Close / Fail-Open (4–20 mA → 100–0%)', type: 'valve', min: 4, max: 20, unit: 'mA', tol: 1.0, action: 'ATC', refModel: 'Fluke 754 + Dial Indicator', extra: { label: 'Stiction / Deadband (%)', val: 0.4 } }
     ]
   }
 };
@@ -451,10 +506,10 @@ let state = {
   instIndex: 0,
   inputPct: 0,
   direction: 'up',
-  zeroAdj: 0,      // % span shift
-  spanAdj: 100,    // % gain
-  nonLin: 0,       // % parabolic bow
-  hysteresis: 0.25,// % hysteresis band
+  zeroAdj: 0,
+  spanAdj: 100,
+  nonLin: 0,
+  hysteresis: 0.25,
   recordMode: 'asFound',
   records: {}
 };
@@ -516,6 +571,20 @@ function switchModule(mod) {
   changeInstrumentType();
 }
 
+function updateNextCalDate() {
+  const dtVal = document.getElementById('meta-datetime').value;
+  if (!dtVal) return;
+  const d = new Date(dtVal);
+  d.setFullYear(d.getFullYear() + 1);
+  document.getElementById('meta-nextdate').value = d.toISOString().slice(0, 10);
+}
+
+function syncCertFooter() {
+  const certNo = document.getElementById('meta-cert-no').value || 'JMTI/CAL/2026/001';
+  const pageNo = document.getElementById('meta-page-no').value || 'Page 1 of 1';
+  document.getElementById('footer-cert-ref').textContent = `${certNo} — ${pageNo}`;
+}
+
 function changeInstrumentType() {
   state.instIndex = parseInt(document.getElementById('instrument-select').value, 10);
   const inst = MODULES[state.module].instruments[state.instIndex];
@@ -539,17 +608,34 @@ function changeInstrumentType() {
   const tagEl = document.getElementById('meta-tag');
   if (tagEl && defaultTags[inst.id]) tagEl.value = defaultTags[inst.id];
 
+  const certEl = document.getElementById('meta-cert-no');
+  if (certEl) {
+    const year = new Date().getFullYear();
+    certEl.value = `JMTI/CAL/${year}/${(defaultTags[inst.id] || '001').replace('-', '')}`;
+    syncCertFooter();
+  }
+
+  const refSnEl = document.getElementById('meta-ref-sn');
+  if (refSnEl && inst.refModel) refSnEl.value = `${inst.refModel} (SN-8821)`;
+
+  const uncEl = document.getElementById('meta-uncertainty');
+  if (uncEl) uncEl.value = inst.type === 'tx' ? '±0.05% Span' : '±0.20% Span';
+
   const dtEl = document.getElementById('meta-datetime');
   if (dtEl && !dtEl.value) {
     const now = new Date();
     now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
     dtEl.value = now.toISOString().slice(0, 16);
+    updateNextCalDate();
   }
 
   resetCalibration();
   renderTable();
   updateSimulation();
 }
+
+document.getElementById('meta-cert-no').addEventListener('input', syncCertFooter);
+document.getElementById('meta-page-no').addEventListener('input', syncCertFooter);
 
 // ================= PHYSICS & SIMULATION MATH =================
 function calculatePhysics() {
@@ -558,22 +644,17 @@ function calculatePhysics() {
   const frac = pct / 100;
   const extraVal = parseFloat(document.getElementById('extra-param-input').value) || (inst.extra ? inst.extra.val : 1);
 
-  // Reference input value
   const refEng = inst.min + frac * (inst.max - inst.min);
-
-  // Physical sensor intermediate reading
   let phyText = `${refEng.toFixed(2)} ${inst.unit}`;
   let processFrac = frac;
 
   if (state.module === 'temperature') {
     if (inst.sensor === 'rtd') {
-      // IEC 60751 Pt100 approximation
       const R0 = 100.0;
       const A = 3.9083e-3, B = -5.775e-7;
       const ohms = R0 * (1 + A * refEng + B * refEng * refEng);
       phyText = `${ohms.toFixed(2)} Ω (RTD Pt100)`;
     } else if (inst.sensor === 'tc') {
-      // Type K approx ~41 uV/C with 25C CJC
       const mv = (refEng - 25) * 0.0406;
       phyText = `${mv.toFixed(2)} mV (Type K, CJC 25°C)`;
     } else {
@@ -583,7 +664,7 @@ function calculatePhysics() {
     const sg = Math.max(0.5, Math.min(2.0, extraVal));
     const headMmH2O = refEng * sg;
     if (inst.leg === 'wet') {
-      const wetLeg = 2200; // mmH2O reference leg
+      const wetLeg = 2200;
       const dp = headMmH2O - wetLeg;
       phyText = `ΔP = ${dp.toFixed(1)} mmH₂O (Wet Leg, SG=${sg.toFixed(2)})`;
       processFrac = (headMmH2O) / 2000;
@@ -592,25 +673,23 @@ function calculatePhysics() {
       processFrac = headMmH2O / 2000;
     }
   } else if (state.module === 'flow') {
-    const dpMax = 2500; // mmH2O
+    const dpMax = 2500;
     const dpVal = dpMax * (frac * frac);
     phyText = `ΔP Orifice = ${dpVal.toFixed(1)} mmH₂O (${(frac * frac * 100).toFixed(1)}% ΔP)`;
     if (inst.flowMode === 'linear') {
-      processFrac = frac * frac; // Transmitter outputs linear DP
+      processFrac = frac * frac;
     }
   } else if (state.module === 'valve') {
     const psi = 3 + frac * 12;
     phyText = `I/P Output = ${psi.toFixed(2)} psi`;
   }
 
-  // Apply calibration errors (Zero shift, Span gain, Nonlinearity, Hysteresis/Stiction)
   const hystVal = inst.type === 'valve' ? (extraVal / 2) : state.hysteresis;
   const dirOffset = state.direction === 'up' ? -hystVal : hystVal;
   const bow = state.nonLin * 4 * frac * (1 - frac);
 
   let measuredFrac = (processFrac * (state.spanAdj / 100)) + (state.zeroAdj / 100) + (bow / 100) + (dirOffset / 100);
 
-  // Output conversion
   let idealOut, actualOut, outUnit, errPct;
 
   if (inst.type === 'tx') {
@@ -641,12 +720,10 @@ function updateSimulation() {
   const res = calculatePhysics();
   const { inst, refEng, phyText, idealOut, actualOut, outUnit, errPct } = res;
 
-  // Reference Meter
   document.getElementById('ref-display-val').textContent = refEng.toFixed(2);
   document.getElementById('ref-display-unit').textContent = `${inst.unit} (${state.inputPct.toFixed(1)}%)`;
   document.getElementById('sensor-phy-val').textContent = phyText;
 
-  // UUT Meter & Visual
   const digBox = document.getElementById('uut-digital-box');
   const visBox = document.getElementById('uut-visual-box');
 
@@ -671,7 +748,6 @@ function updateSimulation() {
     document.getElementById('visual-caption').textContent = `Bukaan Injap: ${actualOut.toFixed(1)}% (${(actualOut * 0.2).toFixed(2)} mm)`;
   }
 
-  // Error & Status
   document.getElementById('tol-badge').textContent = `Had: ±${inst.tol.toFixed(2)}%`;
   document.getElementById('ideal-val').textContent = `${idealOut.toFixed(inst.type === 'tx' ? 3 : 2)} ${outUnit}`;
 
@@ -688,7 +764,7 @@ function updateSimulation() {
 
 function renderDialGaugeSVG(val, min, max, unit) {
   const frac = Math.max(-0.08, Math.min(1.08, (val - min) / (max - min)));
-  const angle = -120 + frac * 240; // -120 deg to +120 deg
+  const angle = -120 + frac * 240;
   const rad = (angle - 90) * Math.PI / 180;
   const x2 = 120 + 48 * Math.cos(rad);
   const y2 = 85 + 48 * Math.sin(rad);
@@ -771,8 +847,8 @@ function resetCalibration() {
 }
 
 function injectRandomFault() {
-  const rZero = (Math.random() * 6 - 3).toFixed(2); // -3% to +3%
-  const rSpan = (100 + (Math.random() * 8 - 4)).toFixed(2); // 96% to 104%
+  const rZero = (Math.random() * 6 - 3).toFixed(2);
+  const rSpan = (100 + (Math.random() * 8 - 4)).toFixed(2);
   state.nonLin = parseFloat((Math.random() * 0.8 - 0.4).toFixed(2));
   state.hysteresis = parseFloat((0.25 + Math.random() * 0.4).toFixed(2));
   setZeroAdj(rZero);
@@ -816,6 +892,34 @@ function clearCurrentTable() {
   renderTable();
 }
 
+function computeRowMetrics(inst, row) {
+  const frac = row.pct / 100;
+  const refVal = inst.min + frac * (inst.max - inst.min);
+  const spanSize = inst.type === 'tx' ? 16 : (inst.type === 'valve' ? 100 : (inst.max - inst.min));
+
+  let idealVal;
+  if (inst.type === 'tx') {
+    const pFrac = (state.module === 'flow' && inst.flowMode === 'linear') ? frac * frac : frac;
+    idealVal = 4 + pFrac * 16;
+  } else if (inst.type === 'valve') {
+    idealVal = inst.action === 'ATO' ? row.pct : (100 - row.pct);
+  } else {
+    idealVal = refVal;
+  }
+
+  const errUp = row.up !== null ? ((row.up - idealVal) / spanSize) * 100 : null;
+  const errDown = row.down !== null ? ((row.down - idealVal) / spanSize) * 100 : null;
+  const hystPct = (row.up !== null && row.down !== null) ? (Math.abs(row.up - row.down) / spanSize) * 100 : null;
+
+  let maxErr = null;
+  if (errUp !== null && errDown !== null) maxErr = Math.abs(errUp) >= Math.abs(errDown) ? errUp : errDown;
+  else if (errUp !== null) maxErr = errUp;
+  else if (errDown !== null) maxErr = errDown;
+
+  const status = maxErr !== null ? (Math.abs(maxErr) <= inst.tol ? 'LULUS' : 'GAGAL') : '';
+  return { refVal, idealVal, errUp, errDown, hystPct, maxErr, status };
+}
+
 function renderTable() {
   const inst = MODULES[state.module].instruments[state.instIndex];
   const store = ensureRecordStore()[state.recordMode];
@@ -824,54 +928,34 @@ function renderTable() {
 
   const dec = inst.type === 'tx' ? 3 : 2;
   const outUnit = inst.type === 'tx' ? 'mA' : (inst.type === 'valve' ? '%' : inst.unit);
-  const spanSize = inst.type === 'tx' ? 16 : (inst.type === 'valve' ? 100 : (inst.max - inst.min));
 
   const upErrs = [];
   const downErrs = [];
 
   store.forEach(row => {
-    const frac = row.pct / 100;
-    const refVal = inst.min + frac * (inst.max - inst.min);
-
-    let idealVal;
-    if (inst.type === 'tx') {
-      const pFrac = (state.module === 'flow' && inst.flowMode === 'linear') ? frac * frac : frac;
-      idealVal = 4 + pFrac * 16;
-    } else if (inst.type === 'valve') {
-      idealVal = inst.action === 'ATO' ? row.pct : (100 - row.pct);
-    } else {
-      idealVal = refVal;
-    }
-
-    const errUp = row.up !== null ? ((row.up - idealVal) / spanSize) * 100 : null;
-    const errDown = row.down !== null ? ((row.down - idealVal) / spanSize) * 100 : null;
-    upErrs.push(errUp);
-    downErrs.push(errDown);
-
-    let maxErr = null;
-    if (errUp !== null && errDown !== null) maxErr = Math.abs(errUp) >= Math.abs(errDown) ? errUp : errDown;
-    else if (errUp !== null) maxErr = errUp;
-    else if (errDown !== null) maxErr = errDown;
+    const m = computeRowMetrics(inst, row);
+    upErrs.push(m.errUp);
+    downErrs.push(m.errDown);
 
     let statusHtml = '<span class="text-slate-400">—</span>';
-    if (maxErr !== null) {
-      const ok = Math.abs(maxErr) <= inst.tol;
-      statusHtml = ok
-        ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">LULUS</span>'
-        : '<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">GAGAL</span>';
+    if (m.status === 'LULUS') {
+      statusHtml = '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">LULUS</span>';
+    } else if (m.status === 'GAGAL') {
+      statusHtml = '<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">GAGAL</span>';
     }
 
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td class="py-2 px-2.5 font-bold">${row.pct}%</td>
-      <td class="py-2 px-2.5">${refVal.toFixed(2)} ${inst.unit}</td>
-      <td class="py-2 px-2.5">${idealVal.toFixed(dec)} ${outUnit}</td>
-      <td class="py-2 px-2.5 text-sky-700">${row.up !== null ? row.up.toFixed(dec) + ' ' + outUnit : '—'}</td>
-      <td class="py-2 px-2.5 text-indigo-700">${row.down !== null ? row.down.toFixed(dec) + ' ' + outUnit : '—'}</td>
-      <td class="py-2 px-2.5 font-bold ${maxErr !== null && Math.abs(maxErr) > inst.tol ? 'text-rose-600' : 'text-slate-700'}">
-        ${maxErr !== null ? (maxErr >= 0 ? '+' : '') + maxErr.toFixed(2) + '%' : '—'}
+      <td class="py-2 px-2 font-bold">${row.pct}%</td>
+      <td class="py-2 px-2">${m.refVal.toFixed(2)} ${inst.unit}</td>
+      <td class="py-2 px-2">${m.idealVal.toFixed(dec)} ${outUnit}</td>
+      <td class="py-2 px-2 text-sky-700">${row.up !== null ? row.up.toFixed(dec) : '—'}</td>
+      <td class="py-2 px-2 text-indigo-700">${row.down !== null ? row.down.toFixed(dec) : '—'}</td>
+      <td class="py-2 px-2 text-slate-600">${m.hystPct !== null ? m.hystPct.toFixed(2) + '%' : '—'}</td>
+      <td class="py-2 px-2 font-bold ${m.maxErr !== null && Math.abs(m.maxErr) > inst.tol ? 'text-rose-600' : 'text-slate-700'}">
+        ${m.maxErr !== null ? (m.maxErr >= 0 ? '+' : '') + m.maxErr.toFixed(2) + '%' : '—'}
       </td>
-      <td class="py-2 px-2.5">${statusHtml}</td>
+      <td class="py-2 px-2">${statusHtml}</td>
     `;
     tbody.appendChild(tr);
   });
@@ -942,35 +1026,57 @@ function updateChart(upErrs, downErrs, tol) {
 function exportCSV() {
   const inst = MODULES[state.module].instruments[state.instIndex];
   const store = ensureRecordStore();
+  const dec = inst.type === 'tx' ? 3 : 2;
+  const outUnit = inst.type === 'tx' ? 'mA' : (inst.type === 'valve' ? '%' : inst.unit);
+
+  const certNo = (document.getElementById('meta-cert-no').value || 'JMTI/CAL/2026/001').replace(/,/g, ' ');
+  const pageNo = (document.getElementById('meta-page-no').value || 'Page 1 of 1').replace(/,/g, ' ');
+  const orgName = (document.getElementById('meta-org').value || 'Makmal Kalibrasi Instrumen (JMTI)').replace(/,/g, ' ');
   const dtInput = document.getElementById('meta-datetime').value;
   const nowStr = dtInput ? dtInput.replace('T', ' ') : new Date().toLocaleString('ms-MY').replace(/,/g, '');
+  const nextDate = document.getElementById('meta-nextdate').value || 'Tidak Dinyatakan';
   const student = (document.getElementById('meta-student').value || 'Tidak Dinyatakan').replace(/,/g, ' ');
+  const verifier = (document.getElementById('meta-verifier').value || 'Belum Disahkan').replace(/,/g, ' ');
   const tag = (document.getElementById('meta-tag').value || inst.id.toUpperCase()).replace(/,/g, ' ');
+  const refSn = (document.getElementById('meta-ref-sn').value || 'STD-REF').replace(/,/g, ' ');
+  const refDue = document.getElementById('meta-ref-due').value || 'Sah';
+  const uncertainty = (document.getElementById('meta-uncertainty').value || '±0.05% Span').replace(/,/g, ' ');
   const ambTemp = document.getElementById('meta-temp').value || '24.5';
   const ambRh = document.getElementById('meta-rh').value || '58.0';
   const ambAtm = document.getElementById('meta-atm').value || '1013.2';
 
-  let csv = `SIJIL & REKOD KALIBRASI INSTRUMEN (INSTRUMENT & CALIBRATION)\n`;
-  csv += `Tarikh & Masa Ujian,${nowStr}\n`;
-  csv += `Nama Pelajar / Juruteknik,${student}\n`;
-  csv += `Tag Instrumen / No. Siri,${tag}\n`;
-  csv += `Jenis Instrumen,"${inst.name}"\n`;
-  csv += `Mod Rekod,${state.recordMode.toUpperCase()}\n`;
-  csv += `Had Toleransi,±${inst.tol}%\n`;
-  csv += `Suhu Bilik (°C),${ambTemp}\n`;
-  csv += `Kelembapan Relatif (% RH),${ambRh}\n`;
-  csv += `Tekanan Atmosfera (mbar),${ambAtm}\n\n`;
-  csv += 'Titik (%),Input Rujukan,Bacaan Upscale,Bacaan Downscale\n';
-  store[state.recordMode].forEach(r => {
-    const ref = inst.min + (r.pct / 100) * (inst.max - inst.min);
-    csv += `${r.pct},${ref.toFixed(2)},${r.up !== null ? r.up.toFixed(3) : ''},${r.down !== null ? r.down.toFixed(3) : ''}\n`;
+  let csv = `SIJIL KALIBRASI INSTRUMEN (ISO/IEC 17025) - INSTRUMENT & CALIBRATION\n`;
+  csv += `Organisasi Pengeluar,"${orgName}",Penomboran Halaman,${pageNo}\n`;
+  csv += `Nombor Sijil (Certificate No.),${certNo},Tarikh & Masa Ujian,${nowStr}\n`;
+  csv += `Tarikh Kalibrasi Seterusnya,${nextDate},Tag Instrumen UUT / No. Siri,${tag}\n`;
+  csv += `Jenis Instrumen,"${inst.name}",Unit Output,${outUnit}\n`;
+  csv += `Alat Rujukan (Traceability),${refSn},Tarikh Luput Alat Rujukan,${refDue}\n`;
+  csv += `Had Toleransi UUT,±${inst.tol}% Span,Ketidakpastian Pengukuran (k=2),${uncertainty}\n`;
+  csv += `Suhu Bilik (°C),${ambTemp},Kelembapan Relatif (% RH),${ambRh}\n`;
+  csv += `Tekanan Atmosfera (mbar),${ambAtm},Diuji Oleh (Pelajar/Juruteknik),${student}\n`;
+  csv += `Disemak & Disahkan Oleh,${verifier},Status Pematuhan,ISO/IEC 17025\n\n`;
+
+  csv += `REKOD 1: DATA AS-FOUND (SEBELUM PELARASAN)\n`;
+  csv += `Titik (%),Input Rujukan (${inst.unit}),Output Ideal (${outUnit}),Bacaan Naik (${outUnit}),Bacaan Turun (${outUnit}),Histerisis (%),Ralat Maks (%),Status\n`;
+  store.asFound.forEach(r => {
+    const m = computeRowMetrics(inst, r);
+    csv += `${r.pct},${m.refVal.toFixed(2)},${m.idealVal.toFixed(dec)},${r.up !== null ? r.up.toFixed(dec) : ''},${r.down !== null ? r.down.toFixed(dec) : ''},${m.hystPct !== null ? m.hystPct.toFixed(2) : ''},${m.maxErr !== null ? m.maxErr.toFixed(2) : ''},${m.status}\n`;
   });
+
+  csv += `\nREKOD 2: DATA AS-LEFT (SELEPAS PELARASAN)\n`;
+  csv += `Titik (%),Input Rujukan (${inst.unit}),Output Ideal (${outUnit}),Bacaan Naik (${outUnit}),Bacaan Turun (${outUnit}),Histerisis (%),Ralat Maks (%),Status\n`;
+  store.asLeft.forEach(r => {
+    const m = computeRowMetrics(inst, r);
+    csv += `${r.pct},${m.refVal.toFixed(2)},${m.idealVal.toFixed(dec)},${r.up !== null ? r.up.toFixed(dec) : ''},${r.down !== null ? r.down.toFixed(dec) : ''},${m.hystPct !== null ? m.hystPct.toFixed(2) : ''},${m.maxErr !== null ? m.maxErr.toFixed(2) : ''},${m.status}\n`;
+  });
+
+  csv += `\nKENYATAAN PENAFIAN (DISCLAIMER),"Keputusan kalibrasi yang direkodkan dalam sijil ini hanya merujuk kepada instrumen (Unit Under Test) yang dikenal pasti di atas pada tarikh masa dan keadaan persekitaran ujian yang dinyatakan sahaja. Sijil ini tidak boleh disalin semula secara separa tanpa kelulusan bertulis daripada makmal pengeluar."\n`;
 
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
   const link = document.createElement('a');
   link.href = URL.createObjectURL(blob);
   const safeTag = tag.replace(/[^a-zA-Z0-9_-]/g, '_');
-  link.download = `Sijil_Kalibrasi_${safeTag}_${state.recordMode}.csv`;
+  link.download = `Sijil_Kalibrasi_ISO17025_${safeTag}.csv`;
   link.click();
 }
 
