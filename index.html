@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Instrument & Calibration — Interactive 5-Point Lab Simulator & Actual Lab (ISO/IEC 17025)</title>
+  <title>Instrument & Calibration — Interactive 5-Point Lab Simulator, Actual Lab & Self-Assessment Quiz (ISO/IEC 17025)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
@@ -32,7 +32,7 @@
         <div class="w-9 h-9 rounded-lg bg-sky-500 flex items-center justify-center font-bold text-slate-950 text-lg">IC</div>
         <div>
           <h1 class="font-bold text-base sm:text-lg leading-tight">Instrument & Calibration</h1>
-          <p class="text-xs text-slate-400">Simulator Maya & Rekod Makmal Sebenar (ISO/IEC 17025)</p>
+          <p class="text-xs text-slate-400">Simulator Maya, Rekod Makmal Sebenar & Kuiz (ISO/IEC 17025)</p>
         </div>
       </div>
       <nav class="flex flex-wrap gap-1.5 text-xs sm:text-sm font-medium" id="nav-tabs">
@@ -42,6 +42,7 @@
         <button onclick="switchModule('level')" data-mod="level" class="nav-btn px-3 py-1.5 rounded-md bg-slate-800 text-slate-300 hover:bg-slate-700">3. Paras (L)</button>
         <button onclick="switchModule('flow')" data-mod="flow" class="nav-btn px-3 py-1.5 rounded-md bg-slate-800 text-slate-300 hover:bg-slate-700">4. Aliran (F)</button>
         <button onclick="switchModule('valve')" data-mod="valve" class="nav-btn px-3 py-1.5 rounded-md bg-slate-800 text-slate-300 hover:bg-slate-700">5. Control Valve</button>
+        <button onclick="switchModule('quiz')" data-mod="quiz" class="nav-btn px-3 py-1.5 rounded-md bg-violet-700 text-white hover:bg-violet-600">6. Kuiz & Latihan</button>
       </nav>
     </div>
   </header>
@@ -54,10 +55,10 @@
       <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-2xl font-bold text-slate-800">Instrument & Calibration — Portal Makmal Digital</h2>
-          <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Dwi-Mod + Auto-Simpan + Sijil A4 ISO/IEC 17025</span>
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Dwi-Mod + Auto-Simpan + Sijil A4 + Kuiz</span>
         </div>
         <p class="text-slate-600 mt-2 text-sm sm:text-base">
-          Pilih mana-mana modul pembolehubah proses di bawah untuk menjalankan latihan kalibrasi 5-titik (0%, 25%, 50%, 75%, 100%). Menyokong <strong>Mod Simulasi Maya</strong> dan <strong>Mod Makmal Sebenar (Input Manual)</strong> dengan ciri auto-simpan pelayar, rumusan keseluruhan Lulus/Gagal, panduan SOP/formula pantas, serta cetakan sijil A4 bersepadu.
+          Pilih mana-mana modul pembolehubah proses di bawah untuk menjalankan latihan kalibrasi 5-titik (0%, 25%, 50%, 75%, 100%). Menyokong <strong>Mod Simulasi Maya</strong>, <strong>Mod Makmal Sebenar (Input Manual)</strong>, cetakan sijil A4 ISO/IEC 17025, serta <strong>Modul Kuiz Penilaian Kendiri</strong>.
         </p>
       </div>
 
@@ -127,18 +128,92 @@
           <button onclick="switchModule('valve')" class="mt-5 w-full py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-semibold rounded-lg text-sm transition">Buka Makmal Control Valve →</button>
         </div>
 
-        <!-- Panduan & Pengurusan Data -->
-        <div class="bg-slate-800 text-white rounded-xl p-5 shadow-sm flex flex-col justify-between">
+        <!-- Card 6: Self-Assessment Quiz -->
+        <div class="bg-gradient-to-br from-violet-900 to-slate-900 text-white rounded-xl p-5 shadow-sm flex flex-col justify-between border border-violet-700">
           <div>
-            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-700 text-sky-300">Ciri Pintar Makmal</span>
-            <h3 class="text-lg font-bold mt-3">Auto-Simpan & Cetakan A4</h3>
-            <ul class="text-xs text-slate-300 mt-2 space-y-1.5 list-disc list-inside">
-              <li><strong>Auto-Simpan Pelayar:</strong> Semua data jadual & maklumat sijil disimpan automatik walaupun halaman dimuat semula.</li>
-              <li><strong>Cetakan Sijil A4 Lengkap:</strong> Mencetak kedua-dua jadual <em>As-Found</em> & <em>As-Left</em> beserta ruang tandatangan rasmi.</li>
-            </ul>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-violet-600 text-white">Penilaian Kendiri</span>
+              <span class="text-xs text-violet-300 font-mono-num">10 Soalan Dinamik</span>
+            </div>
+            <h3 class="text-lg font-bold">Kuiz & Latihan Pengiraan</h3>
+            <p class="text-sm text-slate-300 mt-2">Uji kefahaman penukaran <strong>4–20 mA</strong>, <strong>% Span Error</strong>, <strong>RTD Pt100 / Type K</strong>, <strong>Wet Leg SG</strong>, <strong>Square Root Flow</strong> & <strong>Control Valve</strong> dengan penjanaan nombor rawak.</p>
           </div>
-          <button onclick="resetAllSavedData()" class="mt-4 w-full py-2 rounded-lg bg-slate-700 hover:bg-rose-700 text-xs font-semibold text-slate-200 transition">
-            🗑️ Reset Semua Rekod Tersimpan
+          <button onclick="switchModule('quiz')" class="mt-5 w-full py-2.5 bg-violet-600 hover:bg-violet-500 text-white font-semibold rounded-lg text-sm transition">Mula Kuiz Penilaian →</button>
+        </div>
+      </div>
+
+      <!-- Footer Storage Bar on Portal -->
+      <div class="bg-slate-800 text-white rounded-xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="text-xs text-slate-300">
+          <strong>Auto-Simpan Pelayar & Cetakan A4 ISO/IEC 17025:</strong> Semua data jadual <em>As-Found</em> & <em>As-Left</em> disimpan secara automatik dalam memori pelayar.
+        </div>
+        <button onclick="resetAllSavedData()" class="px-3.5 py-2 rounded-lg bg-slate-700 hover:bg-rose-700 text-xs font-semibold text-slate-200 transition">
+          🗑️ Reset Semua Rekod Tersimpan
+        </button>
+      </div>
+    </section>
+
+    <!-- QUIZ & SELF-ASSESSMENT VIEW -->
+    <section id="view-quiz" class="hidden space-y-6">
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-violet-100 text-violet-800">PENILAIAN KENDIRI</span>
+            <h2 class="text-xl font-bold text-slate-800">Kuiz Interaktif Kalibrasi & Kawalan Proses</h2>
+          </div>
+          <p class="text-sm text-slate-500 mt-0.5">Jawab 10 soalan pengiraan & konsep kalibrasi (angka dijana secara rawak setiap kali set baharu dimulakan).</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <select id="quiz-topic-filter" onchange="generateNewQuiz()" class="border border-slate-300 rounded-lg px-3 py-2 text-xs sm:text-sm font-medium bg-slate-50 focus:outline-none focus:ring-2 focus:ring-violet-500">
+            <option value="all">Semua Topik (10 Soalan Bercampur)</option>
+            <option value="4_20ma">1. Penukaran Isyarat 4–20 mA & Ralat (% Span)</option>
+            <option value="temp">2. Pengukuran Suhu (RTD Pt100 & Thermocouple)</option>
+            <option value="level_flow">3. Paras (Wet Leg / SG) & Aliran (Orifice SQRT)</option>
+            <option value="valve_iso">4. Control Valve (I/P, ATO/ATC) & ISO/IEC 17025</option>
+          </select>
+          <button onclick="generateNewQuiz()" class="px-3.5 py-2 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+            🔄 Jana Set Soalan Baharu
+          </button>
+        </div>
+      </div>
+
+      <!-- Student Quiz Info & Live Score Bar -->
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        <div class="md:col-span-4">
+          <label class="block text-[11px] font-semibold text-slate-500 uppercase">Nama Pelajar</label>
+          <input id="quiz-student-name" type="text" placeholder="Masukkan nama penuh anda..." class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs mt-1 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-violet-500" />
+        </div>
+        <div class="md:col-span-3">
+          <label class="block text-[11px] font-semibold text-slate-500 uppercase">No. Matrik / Kelas</label>
+          <input id="quiz-student-id" type="text" placeholder="cth: DKM4A / JMTI-2026" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-mono-num mt-1 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-violet-500" />
+        </div>
+        <div class="md:col-span-5 flex items-center justify-between bg-slate-50 p-3 rounded-lg border border-slate-200">
+          <div>
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Skor Penilaian Semasa</div>
+            <div id="quiz-score-text" class="text-lg font-bold font-mono-num text-slate-800">Belum Disemak (0 / 10)</div>
+          </div>
+          <span id="quiz-grade-pill" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-600">MENUNGGU JAWAPAN</span>
+        </div>
+      </div>
+
+      <!-- Questions Container -->
+      <div id="quiz-questions-list" class="space-y-4"></div>
+
+      <!-- Submit & Export Quiz Result Bar -->
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3 no-print">
+        <div class="text-xs text-slate-500">
+          Pastikan semua soalan telah dijawab sebelum menekan butang <strong>Semak & Kira Markah</strong>. Jalan kerja terperinci akan dipaparkan selepas semakan.
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="gradeQuiz()" class="px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">
+            ✅ Semak & Kira Markah
+          </button>
+          <button onclick="exportQuizCSV()" class="px-4 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold transition">
+            📥 Eksport Slip Keputusan (CSV)
+          </button>
+          <button onclick="window.print()" class="px-4 py-2.5 rounded-lg bg-slate-700 hover:bg-slate-800 text-white text-sm font-semibold transition">
+            🖨️ Cetak Slip Kuiz
           </button>
         </div>
       </div>
@@ -635,7 +710,7 @@
 
 <script>
 // ================= CONFIGURATION & STATE =================
-const STORAGE_KEY = 'ic_lab_portal_v1';
+const STORAGE_KEY = 'ic_lab_portal_v2';
 
 const MODULES = {
   pressure: {
@@ -779,6 +854,355 @@ let state = {
 let errorChart = null;
 const SETPOINTS = [0, 25, 50, 75, 100];
 
+// ================= SELF-ASSESSMENT QUIZ ENGINE =================
+let quizState = {
+  questions: [],
+  graded: false,
+  score: 0
+};
+
+function randInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function buildQuestionBank(topic) {
+  const bank = [];
+
+  // Q1: 4-20 mA Calculation from Process Value
+  {
+    const urv = [6, 10, 16, 20, 25][randInt(0, 4)];
+    const pct = [20, 25, 40, 50, 60, 75, 80][randInt(0, 6)];
+    const pVal = (urv * pct) / 100;
+    const ans = 4 + (pct / 100) * 16;
+    bank.push({
+      cat: '4_20ma',
+      tag: 'Isyarat 4–20 mA',
+      q: `Sebuah Pressure Transmitter mempunyai julat kalibrasi <strong>0 – ${urv} bar</strong> (4–20 mA). Hitungkan arus output ideal (dalam <strong>mA</strong>) apabila tekanan proses sebenar ialah <strong>${pVal.toFixed(2)} bar</strong>.`,
+      type: 'num',
+      unit: 'mA',
+      answer: parseFloat(ans.toFixed(2)),
+      tol: 0.05,
+      work: `I = 4 + [ (${pVal.toFixed(2)} - 0) / (${urv} - 0) ] × 16 = 4 + (${pct/100} × 16) = <strong>${ans.toFixed(2)} mA</strong>`
+    });
+  }
+
+  // Q2: Reverse 4-20 mA to Engineering Unit
+  {
+    const lrv = 0;
+    const urv = [100, 200, 500, 1000][randInt(0, 3)];
+    const ma = [6.4, 7.2, 8.8, 10.4, 13.6, 15.2, 16.8, 18.4][randInt(0, 7)];
+    const frac = (ma - 4) / 16;
+    const ans = lrv + frac * (urv - lrv);
+    bank.push({
+      cat: '4_20ma',
+      tag: 'Penukaran Songsang mA',
+      q: `Bilik kawalan (DCS) menerima isyarat <strong>${ma.toFixed(1)} mA</strong> daripada sebuah pemancar berjulat <strong>0 – ${urv} kPa</strong>. Berapakah bacaan tekanan proses yang sedang diukur (dalam <strong>kPa</strong>)?`,
+      type: 'num',
+      unit: 'kPa',
+      answer: parseFloat(ans.toFixed(1)),
+      tol: 0.5,
+      work: `P = [ (${ma.toFixed(1)} - 4) / 16 ] × ${urv} = ${frac.toFixed(3)} × ${urv} = <strong>${ans.toFixed(1)} kPa</strong>`
+    });
+  }
+
+  // Q3: % Span Error Calculation
+  {
+    const ideal = [8.00, 12.00, 16.00][randInt(0, 2)];
+    const errSteps = [-0.16, -0.12, 0.12, 0.16, 0.24][randInt(0, 4)];
+    const actual = ideal + errSteps;
+    const errPct = ((actual - ideal) / 16) * 100;
+    bank.push({
+      cat: '4_20ma',
+      tag: 'Analisis Ralat (% Span)',
+      q: `Pada titik ujian 50%, output ideal pemancar ialah <strong>${ideal.toFixed(2)} mA</strong>, tetapi multimeter mengukur bacaan sebenar <strong>${actual.toFixed(2)} mA</strong>. Hitungkan <strong>Ralat (% Span)</strong> bagi titik tersebut.`,
+      type: 'num',
+      unit: '% Span',
+      answer: parseFloat(errPct.toFixed(2)),
+      tol: 0.05,
+      work: `Ralat (% Span) = [ (${actual.toFixed(2)} - ${ideal.toFixed(2)}) / 16 ] × 100% = (${errSteps.toFixed(2)} / 16) × 100% = <strong>${errPct >= 0 ? '+' : ''}${errPct.toFixed(2)}%</strong>`
+    });
+  }
+
+  // Q4: RTD Pt100 Resistance (IEC 60751)
+  {
+    const temp = [0, 50, 100, 150, 200][randInt(0, 4)];
+    const ohms = 100 * (1 + 3.9083e-3 * temp - 5.775e-7 * temp * temp);
+    bank.push({
+      cat: 'temp',
+      tag: 'RTD Pt100 (IEC 60751)',
+      q: `Sebuah sensor <strong>RTD Pt100</strong> diuji di dalam <em>Dry-Block Calibrator</em> pada suhu tepat <strong>${temp} °C</strong>. Berapakah rintangan elektrik (dalam <strong>Ω</strong>) yang dijangka pada terminal sensor?`,
+      type: 'num',
+      unit: 'Ω',
+      answer: parseFloat(ohms.toFixed(2)),
+      tol: 0.3,
+      work: `R(T) = 100 × (1 + 3.9083×10⁻³(${temp}) - 5.775×10⁻⁷(${temp})²) = <strong>${ohms.toFixed(2)} Ω</strong>`
+    });
+  }
+
+  // Q5: Thermocouple Type K & CJC Concept
+  {
+    bank.push({
+      cat: 'temp',
+      tag: 'Thermocouple & CJC',
+      q: `Mengapakah paparan isyarat elektrik (mV) bagi <strong>Thermocouple Type K</strong> menunjukkan <strong>0.00 mV</strong> apabila probe berada pada suhu bilik <strong>25 °C</strong> (dan bukannya pada 0 °C)?`,
+      type: 'mcq',
+      options: [
+        'Kerana tiada perbezaan suhu antara hujung panas (hot junction) dengan simpang rujukan bilik (CJC 25 °C)',
+        'Kerana wayar Chromel dan Alumel putus pada suhu di bawah 100 °C',
+        'Kerana pemancar suhu menetapkan had bawah pada 25 °C secara automatik',
+        'Kerana rintangan platinum jatuh kepada sifar pada suhu bilik'
+      ],
+      answerIdx: 0,
+      work: `Voltan Seebeck berkadar terus dengan perbezaan suhu ΔT = (T_hot - T_CJC). Apabila T_hot = T_CJC = 25 °C, ΔT = 0, maka E = <strong>0.00 mV</strong>.`
+    });
+  }
+
+  // Q6: Level Hydrostatic Pressure with Specific Gravity (SG)
+  {
+    const height = [1500, 2000, 2500, 3000][randInt(0, 3)];
+    const sg = [0.80, 0.85, 0.90, 1.20][randInt(0, 3)];
+    const pHidro = height * sg;
+    bank.push({
+      cat: 'level_flow',
+      tag: 'Paras & Specific Gravity',
+      q: `Sebuah tangki terbuka diisi penuh setinggi <strong>${height} mm</strong> dengan bendalir berketumpatan relatif <strong>SG = ${sg.toFixed(2)}</strong>. Berapakah tekanan hidrostatik di dasar tangki (dalam unit <strong>mmH₂O</strong>)?`,
+      type: 'num',
+      unit: 'mmH₂O',
+      answer: parseFloat(pHidro.toFixed(1)),
+      tol: 1.0,
+      work: `P_hidro (mmH₂O) = Ketinggian (mm) × SG = ${height} × ${sg.toFixed(2)} = <strong>${pHidro.toFixed(1)} mmH₂O</strong>`
+    });
+  }
+
+  // Q7: Closed Wet Leg Level DP
+  {
+    const wetLeg = [2000, 2200, 2500][randInt(0, 2)];
+    bank.push({
+      cat: 'level_flow',
+      tag: 'Closed Wet Leg DP',
+      q: `Pada sistem <strong>DP Level Transmitter (Closed Wet Leg)</strong> dengan ketinggian turus basah rujukan <strong>${wetLeg} mmH₂O</strong> pada bahagian LP, berapakah bacaan tekanan pembezaan <strong>ΔP</strong> (dalam <strong>mmH₂O</strong>) semasa tangki proses kosong (paras 0 mm)?`,
+      type: 'num',
+      unit: 'mmH₂O',
+      answer: -wetLeg,
+      tol: 1.0,
+      work: `ΔP = P_HP - P_LP = 0 - ${wetLeg} = <strong>-${wetLeg} mmH₂O</strong> (Memerlukan pelarasan Zero Elevation).`
+    });
+  }
+
+  // Q8: Orifice Plate Square Root Flow Relationship
+  {
+    const qPct = [25, 50, 75, 80][randInt(0, 3)];
+    const dpPct = (qPct / 100) * (qPct / 100) * 100;
+    const maLin = 4 + (dpPct / 100) * 16;
+    bank.push({
+      cat: 'level_flow',
+      tag: 'Aliran Orifice (SQRT)',
+      q: `Kadar aliran melalui <em>Orifice Plate</em> berada pada <strong>${qPct}%</strong> daripada julat maksimum. Jika pemancar DP beroperasi dalam <strong>Mod Linear ΔP</strong> (tanpa pengekstrakan punca kuasa dua), berapakah arus output pemancar (dalam <strong>mA</strong>)?`,
+      type: 'num',
+      unit: 'mA',
+      answer: parseFloat(maLin.toFixed(2)),
+      tol: 0.08,
+      work: `ΔP (%) = (${qPct}/100)² × 100% = ${dpPct.toFixed(2)}%. Arus Linear = 4 + (${(dpPct/100).toFixed(4)} × 16) = <strong>${maLin.toFixed(2)} mA</strong>`
+    });
+  }
+
+  // Q9: Control Valve I/P Conversion & Fail-Safe Action
+  {
+    const ma = [8, 12, 16][randInt(0, 2)];
+    const psi = 3 + ((ma - 4) / 16) * 12;
+    bank.push({
+      cat: 'valve_iso',
+      tag: 'Control Valve & I/P',
+      q: `Sebuah <em>I/P Transducer</em> (4–20 mA → 3–15 psi) menerima isyarat kawalan <strong>${ma} mA</strong> untuk menggerakkan injap jenis <strong>Air-to-Open (ATO)</strong>. Berapakah tekanan udara output I/P (dalam <strong>psi</strong>)?`,
+      type: 'num',
+      unit: 'psi',
+      answer: parseFloat(psi.toFixed(1)),
+      tol: 0.1,
+      work: `P_I/P = 3 + [ (${ma} - 4) / 16 ] × 12 = 3 + (${((ma-4)/16).toFixed(2)} × 12) = <strong>${psi.toFixed(1)} psi</strong>`
+    });
+  }
+
+  // Q10: ISO/IEC 17025 Standard & Hysteresis
+  {
+    const upVal = 12.020;
+    const dnVal = 12.084;
+    const hyst = (Math.abs(upVal - dnVal) / 16) * 100;
+    bank.push({
+      cat: 'valve_iso',
+      tag: 'Histerisis & ISO 17025',
+      q: `Semasa ujian 5-titik pada pemancar 4–20 mA, bacaan menaik (<em>Upscale</em>) pada 50% ialah <strong>12.020 mA</strong> manakala bacaan menurun (<em>Downscale</em>) ialah <strong>12.084 mA</strong>. Hitungkan <strong>Ralat Histerisis (% Span)</strong> pada titik ini.`,
+      type: 'num',
+      unit: '% Span',
+      answer: parseFloat(hyst.toFixed(2)),
+      tol: 0.03,
+      work: `Histerisis (% Span) = (|12.020 - 12.084| / 16) × 100% = (0.064 / 16) × 100% = <strong>${hyst.toFixed(2)}%</strong>`
+    });
+  }
+
+  if (topic === 'all') return bank;
+  const filtered = bank.filter(item => item.cat === topic);
+  // If filtered by topic, generate extra variations so student gets a rich set
+  return filtered;
+}
+
+function generateNewQuiz() {
+  const topic = document.getElementById('quiz-topic-filter').value;
+  let qs = buildQuestionBank(topic);
+  if (topic !== 'all') {
+    // Generate 3 randomized rounds of the selected topic so there are 6–9 questions
+    qs = [...buildQuestionBank(topic), ...buildQuestionBank(topic), ...buildQuestionBank(topic)];
+  }
+  quizState.questions = qs;
+  quizState.graded = false;
+  quizState.score = 0;
+
+  document.getElementById('quiz-score-text').textContent = `Belum Disemak (0 / ${qs.length})`;
+  const pill = document.getElementById('quiz-grade-pill');
+  pill.textContent = 'MENUNGGU JAWAPAN';
+  pill.className = 'px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-600';
+
+  const container = document.getElementById('quiz-questions-list');
+  container.innerHTML = '';
+
+  qs.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.id = `q-card-${idx}`;
+    card.className = 'bg-white rounded-xl p-5 shadow-sm border border-slate-200 space-y-3';
+
+    let inputHtml = '';
+    if (item.type === 'num') {
+      inputHtml = `
+        <div class="flex items-center gap-2 max-w-xs">
+          <input id="q-ans-${idx}" type="number" step="any" placeholder="Taip jawapan..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-violet-500" />
+          <span class="text-xs font-mono-num font-bold text-slate-600 bg-slate-100 px-2.5 py-2 rounded-lg border border-slate-200">${item.unit}</span>
+        </div>`;
+    } else {
+      inputHtml = `<div class="space-y-2">` + item.options.map((opt, oIdx) => `
+        <label class="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs sm:text-sm">
+          <input type="radio" name="q-radio-${idx}" value="${oIdx}" class="mt-0.5 accent-violet-600" />
+          <span>${opt}</span>
+        </label>
+      `).join('') + `</div>`;
+    }
+
+    card.innerHTML = `
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-violet-100 text-violet-800 font-bold text-xs flex items-center justify-center">${idx + 1}</span>
+          <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-700">${item.tag}</span>
+        </div>
+        <span id="q-status-${idx}" class="text-xs font-bold text-slate-400"></span>
+      </div>
+      <p class="text-sm text-slate-800 leading-relaxed">${item.q}</p>
+      <div>${inputHtml}</div>
+      <div id="q-feedback-${idx}" class="hidden p-3 rounded-lg text-xs font-mono-num"></div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function gradeQuiz() {
+  let correctCount = 0;
+  const total = quizState.questions.length;
+
+  quizState.questions.forEach((item, idx) => {
+    let isCorrect = false;
+    let userText = 'Tiada jawapan';
+
+    if (item.type === 'num') {
+      const raw = document.getElementById(`q-ans-${idx}`).value;
+      const val = parseFloat(raw);
+      if (!isNaN(val)) {
+        userText = `${val} ${item.unit}`;
+        if (Math.abs(val - item.answer) <= item.tol) isCorrect = true;
+      }
+    } else {
+      const checked = document.querySelector(`input[name="q-radio-${idx}"]:checked`);
+      if (checked) {
+        const chosen = parseInt(checked.value, 10);
+        userText = item.options[chosen];
+        if (chosen === item.answerIdx) isCorrect = true;
+      }
+    }
+
+    item.userAnswer = userText;
+    item.isCorrect = isCorrect;
+    if (isCorrect) correctCount++;
+
+    const statusEl = document.getElementById(`q-status-${idx}`);
+    const fbEl = document.getElementById(`q-feedback-${idx}`);
+    const cardEl = document.getElementById(`q-card-${idx}`);
+
+    fbEl.classList.remove('hidden');
+    if (isCorrect) {
+      statusEl.textContent = '✓ BETUL';
+      statusEl.className = 'text-xs font-bold text-emerald-700';
+      cardEl.className = 'bg-white rounded-xl p-5 shadow-sm border-2 border-emerald-400 space-y-3';
+      fbEl.className = 'p-3 rounded-lg text-xs bg-emerald-50 text-emerald-900 border border-emerald-200';
+      fbEl.innerHTML = `<strong>Tepat!</strong> Jalan kerja: ${item.work}`;
+    } else {
+      statusEl.textContent = '✕ SALAH';
+      statusEl.className = 'text-xs font-bold text-rose-700';
+      cardEl.className = 'bg-white rounded-xl p-5 shadow-sm border-2 border-rose-400 space-y-3';
+      fbEl.className = 'p-3 rounded-lg text-xs bg-rose-50 text-rose-900 border border-rose-200';
+      fbEl.innerHTML = `<strong>Kurang tepat.</strong> Jalan kerja sebenar: ${item.work}`;
+    }
+  });
+
+  quizState.graded = true;
+  quizState.score = correctCount;
+  const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+  document.getElementById('quiz-score-text').textContent = `${correctCount} / ${total} (${pct}%)`;
+  const pill = document.getElementById('quiz-grade-pill');
+  if (pct >= 80) {
+    pill.textContent = 'CEMERLANG (LULUS)';
+    pill.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white';
+  } else if (pct >= 50) {
+    pill.textContent = 'LULUS (MEMUASKAN)';
+    pill.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-500 text-white';
+  } else {
+    pill.textContent = 'PERLU ULANG KAJI';
+    pill.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-600 text-white';
+  }
+}
+
+function exportQuizCSV() {
+  if (!quizState.graded) gradeQuiz();
+  const sName = (document.getElementById('quiz-student-name').value || 'Tidak Dinyatakan').replace(/,/g, ' ');
+  const sId = (document.getElementById('quiz-student-id').value || 'Tiada No. Matrik').replace(/,/g, ' ');
+  const nowStr = new Date().toLocaleString('ms-MY').replace(/,/g, '');
+  const total = quizState.questions.length;
+  const pct = total > 0 ? Math.round((quizState.score / total) * 100) : 0;
+
+  let csv = `SLIP KEPUTUSAN KUIZ PENILAIAN KENDIRI - INSTRUMENT & CALIBRATION
+`;
+  csv += `Tarikh & Masa,${nowStr}
+`;
+  csv += `Nama Pelajar,${sName}
+`;
+  csv += `No. Matrik / Kelas,${sId}
+`;
+  csv += `Skor Keseluruhan,${quizState.score} / ${total} (${pct}%)
+
+`;
+  csv += `No.,Topik,Jawapan Pelajar,Keputusan
+`;
+
+  quizState.questions.forEach((q, i) => {
+    const cleanAns = (q.userAnswer || '').replace(/,/g, ' ');
+    csv += `${i + 1},"${q.tag}","${cleanAns}",${q.isCorrect ? 'BETUL' : 'SALAH'}
+`;
+  });
+
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  const safeName = sName.replace(/[^a-zA-Z0-9_-]/g, '_');
+  link.download = `Slip_Kuiz_Kalibrasi_${safeName}.csv`;
+  link.click();
+}
+
 // ================= LOCALSTORAGE AUTO-SAVE =================
 function saveAllState() {
   try {
@@ -825,7 +1249,6 @@ function loadSavedState() {
     if (saved.meta) state.meta = saved.meta;
     if (saved.appMode) state.appMode = saved.appMode;
 
-    // Restore meta inputs
     const m = state.meta;
     if (m.certNo) document.getElementById('meta-cert-no').value = m.certNo;
     if (m.pageNo) document.getElementById('meta-page-no').value = m.pageNo;
@@ -841,6 +1264,11 @@ function loadSavedState() {
     if (m.temp) document.getElementById('meta-temp').value = m.temp;
     if (m.rh) document.getElementById('meta-rh').value = m.rh;
     if (m.atm) document.getElementById('meta-atm').value = m.atm;
+
+    if (saved.module === 'quiz') {
+      switchModule('quiz', true);
+      return true;
+    }
 
     if (saved.module && saved.module !== 'portal' && MODULES[saved.module]) {
       switchModule(saved.module, true);
@@ -968,20 +1396,33 @@ function switchModule(mod, skipSave = false) {
   state.module = mod;
   document.querySelectorAll('.nav-btn').forEach(btn => {
     if (btn.dataset.mod === mod) {
-      btn.className = 'nav-btn px-3 py-1.5 rounded-md bg-sky-600 text-white';
+      btn.className = mod === 'quiz'
+        ? 'nav-btn px-3 py-1.5 rounded-md bg-violet-600 text-white ring-2 ring-violet-300'
+        : 'nav-btn px-3 py-1.5 rounded-md bg-sky-600 text-white';
     } else {
-      btn.className = 'nav-btn px-3 py-1.5 rounded-md bg-slate-800 text-slate-300 hover:bg-slate-700';
+      btn.className = btn.dataset.mod === 'quiz'
+        ? 'nav-btn px-3 py-1.5 rounded-md bg-violet-900 text-violet-200 hover:bg-violet-700'
+        : 'nav-btn px-3 py-1.5 rounded-md bg-slate-800 text-slate-300 hover:bg-slate-700';
     }
   });
 
+  document.getElementById('view-portal').classList.add('hidden');
+  document.getElementById('view-simulator').classList.add('hidden');
+  document.getElementById('view-quiz').classList.add('hidden');
+
   if (mod === 'portal') {
     document.getElementById('view-portal').classList.remove('hidden');
-    document.getElementById('view-simulator').classList.add('hidden');
     if (!skipSave) saveAllState();
     return;
   }
 
-  document.getElementById('view-portal').classList.add('hidden');
+  if (mod === 'quiz') {
+    document.getElementById('view-quiz').classList.remove('hidden');
+    if (quizState.questions.length === 0) generateNewQuiz();
+    if (!skipSave) saveAllState();
+    return;
+  }
+
   document.getElementById('view-simulator').classList.remove('hidden');
 
   const cfg = MODULES[mod];
@@ -1160,7 +1601,7 @@ function calculatePhysics() {
 }
 
 function updateSimulation() {
-  if (state.module === 'portal') return;
+  if (state.module === 'portal' || state.module === 'quiz') return;
   const res = calculatePhysics();
   const { inst, refEng, phyText, idealOut, actualOut, outUnit, errPct } = res;
 
@@ -1443,7 +1884,6 @@ function updateOverallSummary() {
   const af = evaluateSetSummary(inst, store.asFound);
   const al = evaluateSetSummary(inst, store.asLeft);
 
-  // As-Found Summary
   const afBadge = document.getElementById('sum-af-badge');
   const afErrEl = document.getElementById('sum-af-err');
   if (af.recordedCount === 0) {
@@ -1461,7 +1901,6 @@ function updateOverallSummary() {
     }
   }
 
-  // As-Left Summary
   const alBadge = document.getElementById('sum-al-badge');
   const alErrEl = document.getElementById('sum-al-err');
   const alHystEl = document.getElementById('sum-al-hyst');
@@ -1553,6 +1992,7 @@ function renderTable() {
 }
 
 function populatePrintTables() {
+  if (state.module === 'portal' || state.module === 'quiz') return;
   const inst = getActiveInst();
   const store = ensureRecordStore();
   const dec = inst.type === 'tx' ? 3 : 2;
