@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Instrument & Calibration — Interactive 5-Point Lab Simulator (ISO/IEC 17025)</title>
+  <title>Instrument & Calibration — Interactive 5-Point Lab Simulator & Actual Lab (ISO/IEC 17025)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
@@ -15,6 +15,7 @@
       .no-print { display: none !important; }
       body { background: white; }
       .print-only { display: block !important; }
+      input, select { border: none !important; background: transparent !important; padding: 0 !important; }
     }
   </style>
 </head>
@@ -27,7 +28,7 @@
         <div class="w-9 h-9 rounded-lg bg-sky-500 flex items-center justify-center font-bold text-slate-950 text-lg">IC</div>
         <div>
           <h1 class="font-bold text-base sm:text-lg leading-tight">Instrument & Calibration</h1>
-          <p class="text-xs text-slate-400">Simulator Interaktif 5-Titik (Local Gauge & Transmitter 4–20 mA | ISO/IEC 17025)</p>
+          <p class="text-xs text-slate-400">Simulator Maya & Rekod Makmal Sebenar (ISO/IEC 17025)</p>
         </div>
       </div>
       <nav class="flex flex-wrap gap-1.5 text-xs sm:text-sm font-medium" id="nav-tabs">
@@ -47,9 +48,12 @@
     <!-- PORTAL VIEW -->
     <section id="view-portal" class="space-y-6">
       <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
-        <h2 class="text-2xl font-bold text-slate-800">Instrument & Calibration — Portal Makmal Digital</h2>
-        <p class="text-slate-600 mt-1 text-sm sm:text-base">
-          Pilih mana-mana modul pembolehubah proses di bawah untuk menjalankan latihan kalibrasi 5-titik (0%, 25%, 50%, 75%, 100%). Setiap modul menyokong mod <strong>Tolok Tempatan (Local Gauge tanpa 4–20 mA)</strong> dan <strong>Pemancar Industri (Transmitter 4–20 mA)</strong> lengkap dengan sijil kalibrasi ISO/IEC 17025.
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-2xl font-bold text-slate-800">Instrument & Calibration — Portal Makmal Digital</h2>
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Dwi-Mod: Simulasi & Makmal Sebenar</span>
+        </div>
+        <p class="text-slate-600 mt-2 text-sm sm:text-base">
+          Pilih mana-mana modul pembolehubah proses di bawah untuk menjalankan latihan kalibrasi 5-titik (0%, 25%, 50%, 75%, 100%). Anda boleh bertukar antara <strong>Mod Simulasi Maya</strong> dan <strong>Mod Makmal Sebenar (Input Manual + Julat UUT Bebas)</strong> untuk merekodkan bacaan peralatan fizikal di bengkel.
         </p>
       </div>
 
@@ -59,10 +63,10 @@
           <div>
             <div class="flex items-center justify-between mb-3">
               <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-100 text-sky-800">Pembolehubah 1</span>
-              <span class="text-xs text-slate-400 font-mono-num">0–10 bar</span>
+              <span class="text-xs text-slate-400 font-mono-num">bar / psi / kPa</span>
             </div>
             <h3 class="text-lg font-bold text-slate-800">Kalibrasi Tekanan (Pressure)</h3>
-            <p class="text-sm text-slate-600 mt-2">Latihan menggunakan Deadweight Tester / Pneumatic Hand Pump untuk <strong>Bourdon Tube Gauge</strong> dan <strong>Pressure Transmitter (4–20 mA)</strong>.</p>
+            <p class="text-sm text-slate-600 mt-2">Latihan & rekod amali sebenar menggunakan Deadweight Tester / Hand Pump untuk <strong>Bourdon Tube Gauge</strong> dan <strong>Pressure Transmitter (4–20 mA)</strong>.</p>
           </div>
           <button onclick="switchModule('pressure')" class="mt-5 w-full py-2.5 bg-sky-600 hover:bg-sky-700 text-white font-semibold rounded-lg text-sm transition">Buka Makmal Tekanan →</button>
         </div>
@@ -72,10 +76,10 @@
           <div>
             <div class="flex items-center justify-between mb-3">
               <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">Pembolehubah 2</span>
-              <span class="text-xs text-slate-400 font-mono-num">0–200 °C / 0–800 °C</span>
+              <span class="text-xs text-slate-400 font-mono-num">°C / °F</span>
             </div>
             <h3 class="text-lg font-bold text-slate-800">Kalibrasi Suhu (Temperature)</h3>
-            <p class="text-sm text-slate-600 mt-2">Menggunakan Dry-Block Calibrator untuk <strong>Bimetallic Temperature Gauge (Dial)</strong>, <strong>RTD Pt100 (IEC 60751)</strong>, dan <strong>Thermocouple Type K (IEC 60584 + CJC)</strong>.</p>
+            <p class="text-sm text-slate-600 mt-2">Ujian Dry-Block Calibrator bagi <strong>Bimetallic Temperature Gauge</strong>, <strong>RTD Pt100 (IEC 60751)</strong>, dan <strong>Thermocouple Type K (IEC 60584)</strong>.</p>
           </div>
           <button onclick="switchModule('temperature')" class="mt-5 w-full py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-semibold rounded-lg text-sm transition">Buka Makmal Suhu →</button>
         </div>
@@ -85,10 +89,10 @@
           <div>
             <div class="flex items-center justify-between mb-3">
               <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Pembolehubah 3</span>
-              <span class="text-xs text-slate-400 font-mono-num">0–2000 mmH₂O</span>
+              <span class="text-xs text-slate-400 font-mono-num">mm / cm / m / %</span>
             </div>
             <h3 class="text-lg font-bold text-slate-800">Kalibrasi Paras (Level & DP)</h3>
-            <p class="text-sm text-slate-600 mt-2">Simulasi tangki bagi <strong>Sight Glass Gauge</strong> dan <strong>DP Level Transmitter (4–20 mA)</strong> merangkumi Open Tank, Closed Dry Leg, Wet Leg & Specific Gravity (SG).</p>
+            <p class="text-sm text-slate-600 mt-2">Simulasi tangki & rekod bengkel bagi <strong>Sight Glass Gauge</strong> dan <strong>DP Level Transmitter (4–20 mA)</strong> (Open Tank, Wet Leg & SG).</p>
           </div>
           <button onclick="switchModule('level')" class="mt-5 w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg text-sm transition">Buka Makmal Paras →</button>
         </div>
@@ -98,10 +102,10 @@
           <div>
             <div class="flex items-center justify-between mb-3">
               <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800">Pembolehubah 4</span>
-              <span class="text-xs text-slate-400 font-mono-num">0–100 m³/h</span>
+              <span class="text-xs text-slate-400 font-mono-num">m³/h / L/min</span>
             </div>
             <h3 class="text-lg font-bold text-slate-800">Kalibrasi Aliran (Flow & Orifice)</h3>
-            <p class="text-sm text-slate-600 mt-2">Ujian <strong>Variable Area Rotameter (Tanpa Transmitter)</strong> dan <strong>DP Orifice Flowmeter (4–20 mA)</strong> dengan perbandingan mod Linear vs Square Root Extraction.</p>
+            <p class="text-sm text-slate-600 mt-2">Ujian <strong>Variable Area Rotameter (Tanpa Transmitter)</strong> dan <strong>DP Orifice Flowmeter (4–20 mA)</strong> dengan mod Square Root vs Linear.</p>
           </div>
           <button onclick="switchModule('flow')" class="mt-5 w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg text-sm transition">Buka Makmal Aliran →</button>
         </div>
@@ -111,189 +115,240 @@
           <div>
             <div class="flex items-center justify-between mb-3">
               <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">Final Control Element</span>
-              <span class="text-xs text-slate-400 font-mono-num">4–20 mA → 3–15 psi</span>
+              <span class="text-xs text-slate-400 font-mono-num">4–20 mA → 0–100%</span>
             </div>
             <h3 class="text-lg font-bold text-slate-800">Kalibrasi Control Valve & I/P</h3>
-            <p class="text-sm text-slate-600 mt-2">Penentukuran langkah injap (0–100% Stroke) dengan pilihan <strong>Air-to-Open (Fail-Close)</strong> & <strong>Air-to-Close (Fail-Open)</strong>, simulasi stiction serta tekanan udara.</p>
+            <p class="text-sm text-slate-600 mt-2">Penentukuran langkah injap (0–100% Stroke) bagi <strong>Air-to-Open (Fail-Close)</strong> & <strong>Air-to-Close (Fail-Open)</strong> serta analisis stiction.</p>
           </div>
           <button onclick="switchModule('valve')" class="mt-5 w-full py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-semibold rounded-lg text-sm transition">Buka Makmal Control Valve →</button>
         </div>
 
-        <!-- Panduan Ringkas -->
+        <!-- Panduan Dwi-Mod -->
         <div class="bg-slate-800 text-white rounded-xl p-5 shadow-sm flex flex-col justify-between">
           <div>
-            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-700 text-sky-300">Aliran Kerja Standard</span>
-            <h3 class="text-lg font-bold mt-3">Prosedur Kalibrasi 5-Titik</h3>
-            <ol class="text-xs text-slate-300 mt-2 space-y-1.5 list-decimal list-inside">
-              <li>Klik <strong>Jana Ralat Rawak</strong> untuk mencipta ralat <em>As-Found</em>.</li>
-              <li>Uji dan rekod bacaan pada titik 0%, 25%, 50%, 75%, dan 100% (Upscale & Downscale).</li>
-              <li>Laraskan tombol <strong>Zero</strong> (pada 0%) dan <strong>Span</strong> (pada 100%).</li>
-              <li>Tukar tab rekod kepada <strong>As-Left</strong>, ulang ujian, dan eksport Sijil CSV gabungan.</li>
-            </ol>
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-700 text-sky-300">2 Pilihan Operasi Makmal</span>
+            <h3 class="text-lg font-bold mt-3">Simulasi vs. Makmal Sebenar</h3>
+            <ul class="text-xs text-slate-300 mt-2 space-y-1.5 list-disc list-inside">
+              <li><strong>Mod Simulasi Maya:</strong> Guna slider & pelaras Zero/Span digital untuk latihan maya.</li>
+              <li><strong>Mod Makmal Sebenar:</strong> Tetapkan julat sebenar peralatan (LRV/URV/Toleransi) dan taip terus bacaan <em>Multimeter / Gauge</em> fizikal ke dalam jadual!</li>
+            </ul>
           </div>
           <div class="mt-4 pt-3 border-t border-slate-700 text-xs text-slate-400">
-            Mematuhi Rekod ISO/IEC 17025 (Traceability, Uncertainty & Decision Rule)
+            Menjana Sijil Kalibrasi ISO/IEC 17025 (CSV & Cetak PDF)
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SIMULATOR WORKSPACE -->
+    <!-- SIMULATOR & ACTUAL LAB WORKSPACE -->
     <section id="view-simulator" class="hidden space-y-6">
-      <!-- Header & Instrument Selector -->
-      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div>
-          <div class="flex items-center gap-2">
-            <span id="sim-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-800">TEKANAN</span>
-            <h2 id="sim-title" class="text-xl font-bold text-slate-800">Simulator Kalibrasi Tekanan</h2>
-          </div>
-          <p id="sim-subtitle" class="text-sm text-slate-500 mt-0.5">Pilih jenis instrumen (Local Gauge atau Transmitter 4–20 mA) di sebelah kanan.</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-3 no-print">
+      <!-- Header, Mode Switcher & Instrument Selector -->
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-500 mb-1">Jenis Instrumen / Mod</label>
-            <select id="instrument-select" onchange="changeInstrumentType()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm font-medium bg-slate-50 focus:outline-none focus:ring-2 focus:ring-sky-500"></select>
+            <div class="flex items-center gap-2">
+              <span id="sim-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-800">TEKANAN</span>
+              <h2 id="sim-title" class="text-xl font-bold text-slate-800">Simulator Kalibrasi Tekanan</h2>
+            </div>
+            <p id="sim-subtitle" class="text-sm text-slate-500 mt-0.5">Pilih mod operasi (Simulasi atau Makmal Sebenar) dan jenis instrumen.</p>
           </div>
-          <div id="extra-param-box" class="hidden">
-            <label id="extra-param-label" class="block text-xs font-semibold text-slate-500 mb-1">Parameter Tambahan</label>
-            <input id="extra-param-input" type="number" step="0.05" value="1.00" onchange="updateSimulation()" class="w-28 border border-slate-300 rounded-lg px-3 py-2 text-sm font-mono-num bg-slate-50" />
+
+          <!-- Mode Switcher Pill -->
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-300 text-xs font-bold">
+              <button id="mode-sim-btn" onclick="setAppMode('sim')" class="px-3.5 py-2 rounded-lg bg-sky-600 text-white shadow-sm transition">
+                🖥️ Mod Simulasi Maya
+              </button>
+              <button id="mode-actual-btn" onclick="setAppMode('actual')" class="px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">
+                🔧 Mod Makmal Sebenar (Input Manual)
+              </button>
+            </div>
           </div>
+        </div>
+
+        <!-- Instrument Type & Custom Range Configuration Bar -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-3 border-t border-slate-100 items-end">
+          <div class="md:col-span-5">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Jenis Instrumen / Konfigurasi</label>
+            <select id="instrument-select" onchange="changeInstrumentType()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-medium bg-slate-50 focus:outline-none focus:ring-2 focus:ring-sky-500"></select>
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Julat Bawah (LRV)</label>
+            <input id="cfg-lrv" type="number" step="any" value="0" onchange="onRangeConfigChange()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-mono-num bg-slate-50 focus:bg-white focus:ring-2 focus:ring-sky-500" />
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Julat Atas (URV)</label>
+            <input id="cfg-urv" type="number" step="any" value="10" onchange="onRangeConfigChange()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-mono-num bg-slate-50 focus:bg-white focus:ring-2 focus:ring-sky-500" />
+          </div>
+
+          <div class="md:col-span-1">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Unit</label>
+            <input id="cfg-unit" type="text" value="bar" onchange="onRangeConfigChange()" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-sm font-mono-num bg-slate-50 focus:bg-white focus:ring-2 focus:ring-sky-500" />
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Had Toleransi (±%)</label>
+            <input id="cfg-tol" type="number" step="0.05" value="0.50" onchange="onRangeConfigChange()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-mono-num bg-slate-50 focus:bg-white focus:ring-2 focus:ring-sky-500" />
+          </div>
+        </div>
+
+        <!-- Optional Extra Param (SG / Stiction) -->
+        <div id="extra-param-box" class="hidden pt-1 flex items-center gap-3 no-print">
+          <label id="extra-param-label" class="text-xs font-semibold text-slate-600">Parameter Tambahan:</label>
+          <input id="extra-param-input" type="number" step="0.05" value="1.00" onchange="updateSimulation()" class="w-28 border border-slate-300 rounded-lg px-3 py-1.5 text-sm font-mono-num bg-slate-50" />
         </div>
       </div>
 
-      <!-- Digital Meters & Visual Gauge Row -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <!-- Left: Reference Calibrator -->
-        <div class="bg-slate-900 text-white rounded-xl p-5 shadow-sm flex flex-col justify-between">
+      <!-- ACTUAL LAB BANNER (Shown only in Actual Lab Mode) -->
+      <div id="actual-mode-banner" class="hidden bg-emerald-50 border border-emerald-300 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+        <div class="flex items-start gap-3">
+          <span class="text-xl">🔧</span>
           <div>
-            <div class="flex items-center justify-between text-xs text-slate-400">
-              <span id="ref-meter-title">REFERENCE CALIBRATOR (INPUT)</span>
-              <span class="px-2 py-0.5 rounded bg-slate-800 text-emerald-400 font-mono-num">STD REF</span>
-            </div>
-            <div class="mt-4 bg-slate-950 border border-slate-800 rounded-lg p-4 text-right">
-              <div id="ref-display-val" class="text-3xl sm:text-4xl font-bold font-mono-num text-emerald-400">0.00</div>
-              <div id="ref-display-unit" class="text-xs text-slate-400 mt-1">bar (0.0%)</div>
-            </div>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-800 flex justify-between text-xs text-slate-400">
-            <span id="sensor-phy-label">Isyarat Fizikal / Sensor:</span>
-            <span id="sensor-phy-val" class="font-mono-num text-sky-300">0.00 bar</span>
+            <h3 class="text-sm font-bold text-emerald-900">Mod Makmal Sebenar (Actual Lab Data Entry) Aktif</h3>
+            <p class="text-xs text-emerald-800 mt-0.5">
+              Laraskan julat sebenar peralatan makmal anda (LRV, URV, Unit & Had Toleransi) di atas, kemudian terus <strong>taip bacaan sebenar (Naik & Turun)</strong> ke dalam jadual di bawah. Histerisis, Ralat Maksimum (%), Graf Ralat, dan Status LULUS/GAGAL akan dikira secara automatik.
+            </p>
           </div>
         </div>
-
-        <!-- Middle: UUT Output (Digital 4-20mA OR Analog Dial / Tank / Valve Visual) -->
-        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 flex flex-col items-center justify-center">
-          <div class="w-full flex items-center justify-between text-xs text-slate-500 mb-2">
-            <span id="uut-meter-title">UNIT UNDER TEST (UUT)</span>
-            <span id="uut-mode-tag" class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-semibold">4–20 mA</span>
-          </div>
-
-          <!-- Digital mA Box (Shown for Transmitters) -->
-          <div id="uut-digital-box" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-4 text-right my-1">
-            <div id="uut-ma-val" class="text-3xl sm:text-4xl font-bold font-mono-num text-amber-400">4.000</div>
-            <div id="uut-ma-sub" class="text-xs text-slate-400 mt-1">mA DC (Bacaan Proses: 0.00)</div>
-          </div>
-
-          <!-- Analog Dial / Visual SVG Box (Shown for Local Gauges & Control Valve) -->
-          <div id="uut-visual-box" class="w-full flex flex-col items-center justify-center py-1">
-            <svg id="visual-svg" viewBox="0 0 240 150" class="w-full max-w-[240px] h-36"></svg>
-            <div id="visual-caption" class="text-xs font-mono-num font-semibold text-slate-700 mt-1">Bacaan Tolok: 0.00</div>
-          </div>
-        </div>
-
-        <!-- Right: Error & Tolerance Live Indicator -->
-        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between text-xs text-slate-500">
-              <span>ANALISIS RALAT SEMASA</span>
-              <span id="tol-badge" class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono-num">Had: ±0.50%</span>
-            </div>
-            <div class="mt-3 grid grid-cols-2 gap-3">
-              <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
-                <div class="text-xs text-slate-500">Nilai Sepatutnya</div>
-                <div id="ideal-val" class="text-lg font-bold font-mono-num text-slate-800 mt-0.5">4.000 mA</div>
-              </div>
-              <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
-                <div class="text-xs text-slate-500">Ralat (% Span)</div>
-                <div id="err-pct-val" class="text-lg font-bold font-mono-num text-emerald-600 mt-0.5">0.00%</div>
-              </div>
-            </div>
-          </div>
-          <div class="mt-4 flex items-center justify-between p-3 rounded-lg bg-slate-50 border border-slate-200">
-            <span class="text-xs font-semibold text-slate-600">Status Titik Semasa:</span>
-            <span id="live-status-pill" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">LULUS</span>
-          </div>
-        </div>
+        <button onclick="fillSampleActualData()" class="shrink-0 px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-lg shadow-sm">
+          Isi Contoh Data Bengkel
+        </button>
       </div>
 
-      <!-- Controls Panel -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 no-print">
-        <!-- Input Setpoints & Direction -->
-        <div class="lg:col-span-7 bg-white rounded-xl p-5 shadow-sm border border-slate-200 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="font-bold text-slate-800 text-sm">1. Kawalan Input Proses & Arah Ujian</h3>
-            <div class="inline-flex rounded-lg border border-slate-300 overflow-hidden text-xs font-semibold">
-              <button id="dir-up-btn" onclick="setDirection('up')" class="px-3 py-1.5 bg-sky-600 text-white">▲ Upscale (Naik)</button>
-              <button id="dir-down-btn" onclick="setDirection('down')" class="px-3 py-1.5 bg-white text-slate-600 hover:bg-slate-50">▼ Downscale (Turun)</button>
+      <!-- SIMULATION-ONLY SECTION (Meters + Controls) -->
+      <div id="simulation-only-wrapper" class="space-y-6">
+        <!-- Digital Meters & Visual Gauge Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Left: Reference Calibrator -->
+          <div class="bg-slate-900 text-white rounded-xl p-5 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span id="ref-meter-title">REFERENCE CALIBRATOR (INPUT)</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800 text-emerald-400 font-mono-num">STD REF</span>
+              </div>
+              <div class="mt-4 bg-slate-950 border border-slate-800 rounded-lg p-4 text-right">
+                <div id="ref-display-val" class="text-3xl sm:text-4xl font-bold font-mono-num text-emerald-400">0.00</div>
+                <div id="ref-display-unit" class="text-xs text-slate-400 mt-1">bar (0.0%)</div>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800 flex justify-between text-xs text-slate-400">
+              <span id="sensor-phy-label">Isyarat Fizikal / Sensor:</span>
+              <span id="sensor-phy-val" class="font-mono-num text-sky-300">0.00 bar</span>
             </div>
           </div>
 
-          <div>
-            <div class="flex justify-between text-xs text-slate-600 mb-1">
-              <span>Pelaras Input Rujukan (0% – 100%)</span>
-              <span id="slider-pct-label" class="font-mono-num font-bold text-sky-700">0%</span>
+          <!-- Middle: UUT Output -->
+          <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 flex flex-col items-center justify-center">
+            <div class="w-full flex items-center justify-between text-xs text-slate-500 mb-2">
+              <span id="uut-meter-title">UNIT UNDER TEST (UUT)</span>
+              <span id="uut-mode-tag" class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-semibold">4–20 mA</span>
             </div>
-            <input id="input-slider" type="range" min="0" max="100" step="0.5" value="0" oninput="onSliderInput(this.value)" class="w-full cursor-pointer" />
+
+            <div id="uut-digital-box" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-4 text-right my-1">
+              <div id="uut-ma-val" class="text-3xl sm:text-4xl font-bold font-mono-num text-amber-400">4.000</div>
+              <div id="uut-ma-sub" class="text-xs text-slate-400 mt-1">mA DC (Bacaan Proses: 0.00)</div>
+            </div>
+
+            <div id="uut-visual-box" class="w-full flex flex-col items-center justify-center py-1">
+              <svg id="visual-svg" viewBox="0 0 240 150" class="w-full max-w-[240px] h-36"></svg>
+              <div id="visual-caption" class="text-xs font-mono-num font-semibold text-slate-700 mt-1">Bacaan Tolok: 0.00</div>
+            </div>
           </div>
 
-          <div class="grid grid-cols-5 gap-2">
-            <button onclick="setInputPct(0)" class="py-2 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-800 font-mono-num text-xs font-bold border border-slate-200">0%</button>
-            <button onclick="setInputPct(25)" class="py-2 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-800 font-mono-num text-xs font-bold border border-slate-200">25%</button>
-            <button onclick="setInputPct(50)" class="py-2 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-800 font-mono-num text-xs font-bold border border-slate-200">50%</button>
-            <button onclick="setInputPct(75)" class="py-2 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-800 font-mono-num text-xs font-bold border border-slate-200">75%</button>
-            <button onclick="setInputPct(100)" class="py-2 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-800 font-mono-num text-xs font-bold border border-slate-200">100%</button>
-          </div>
-
-          <div class="pt-2 flex flex-wrap gap-2">
-            <button onclick="recordCurrentPoint()" class="flex-1 py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg text-sm shadow-sm transition">
-              + Rekod Bacaan ke Jadual
-            </button>
-            <button onclick="injectRandomFault()" class="py-2.5 px-4 bg-amber-500 hover:bg-amber-600 text-white font-semibold rounded-lg text-sm shadow-sm transition">
-              ⚡ Jana Ralat Rawak (As-Found)
-            </button>
+          <!-- Right: Error & Tolerance Live Indicator -->
+          <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs text-slate-500">
+                <span>ANALISIS RALAT SEMASA</span>
+                <span id="tol-badge" class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono-num">Had: ±0.50%</span>
+              </div>
+              <div class="mt-3 grid grid-cols-2 gap-3">
+                <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                  <div class="text-xs text-slate-500">Nilai Sepatutnya</div>
+                  <div id="ideal-val" class="text-lg font-bold font-mono-num text-slate-800 mt-0.5">4.000 mA</div>
+                </div>
+                <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                  <div class="text-xs text-slate-500">Ralat (% Span)</div>
+                  <div id="err-pct-val" class="text-lg font-bold font-mono-num text-emerald-600 mt-0.5">0.00%</div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center justify-between p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <span class="text-xs font-semibold text-slate-600">Status Titik Semasa:</span>
+              <span id="live-status-pill" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">LULUS</span>
+            </div>
           </div>
         </div>
 
-        <!-- Zero & Span Adjustments -->
-        <div class="lg:col-span-5 bg-white rounded-xl p-5 shadow-sm border border-slate-200 space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="font-bold text-slate-800 text-sm">2. Pelarasan Kalibrasi (Zero & Span)</h3>
-            <button onclick="resetCalibration()" class="text-xs text-sky-600 hover:underline font-medium">Reset Ideal</button>
+        <!-- Controls Panel -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 no-print">
+          <!-- Input Setpoints & Direction -->
+          <div class="lg:col-span-7 bg-white rounded-xl p-5 shadow-sm border border-slate-200 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-bold text-slate-800 text-sm">1. Kawalan Input Proses & Arah Ujian</h3>
+              <div class="inline-flex rounded-lg border border-slate-300 overflow-hidden text-xs font-semibold">
+                <button id="dir-up-btn" onclick="setDirection('up')" class="px-3 py-1.5 bg-sky-600 text-white">▲ Upscale (Naik)</button>
+                <button id="dir-down-btn" onclick="setDirection('down')" class="px-3 py-1.5 bg-white text-slate-600 hover:bg-slate-50">▼ Downscale (Turun)</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs text-slate-600 mb-1">
+                <span>Pelaras Input Rujukan (0% – 100%)</span>
+                <span id="slider-pct-label" class="font-mono-num font-bold text-sky-700">0%</span>
+              </div>
+              <input id="input-slider" type="range" min="0" max="100" step="0.5" value="0" oninput="onSliderInput(this.value)" class="w-full cursor-pointer" />
+            </div>
+
+            <div class="grid grid-cols-5 gap-2">
+              <button onclick="setInputPct(0)" class="py-2 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-800 font-mono-num text-xs font-bold border border-slate-200">0%</button>
+              <button onclick="setInputPct(25)" class="py-2 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-800 font-mono-num text-xs font-bold border border-slate-200">25%</button>
+              <button onclick="setInputPct(50)" class="py-2 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-800 font-mono-num text-xs font-bold border border-slate-200">50%</button>
+              <button onclick="setInputPct(75)" class="py-2 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-800 font-mono-num text-xs font-bold border border-slate-200">75%</button>
+              <button onclick="setInputPct(100)" class="py-2 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-800 font-mono-num text-xs font-bold border border-slate-200">100%</button>
+            </div>
+
+            <div class="pt-2 flex flex-wrap gap-2">
+              <button onclick="recordCurrentPoint()" class="flex-1 py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg text-sm shadow-sm transition">
+                + Rekod Bacaan ke Jadual
+              </button>
+              <button onclick="injectRandomFault()" class="py-2.5 px-4 bg-amber-500 hover:bg-amber-600 text-white font-semibold rounded-lg text-sm shadow-sm transition">
+                ⚡ Jana Ralat Rawak (As-Found)
+              </button>
+            </div>
           </div>
 
-          <!-- Zero Adjust -->
-          <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 space-y-2">
-            <div class="flex justify-between text-xs">
-              <span class="font-semibold text-slate-700">Pelaras ZERO (Anjakan LRV)</span>
-              <span id="zero-adj-label" class="font-mono-num font-bold text-slate-800">0.00%</span>
+          <!-- Zero & Span Adjustments -->
+          <div class="lg:col-span-5 bg-white rounded-xl p-5 shadow-sm border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-slate-800 text-sm">2. Pelarasan Kalibrasi (Zero & Span)</h3>
+              <button onclick="resetCalibration()" class="text-xs text-sky-600 hover:underline font-medium">Reset Ideal</button>
             </div>
-            <div class="flex items-center gap-2">
-              <button onclick="adjustZero(-0.1)" class="px-2.5 py-1 bg-white border border-slate-300 rounded text-xs font-bold hover:bg-slate-100">-0.1%</button>
-              <input id="zero-slider" type="range" min="-10" max="10" step="0.05" value="0" oninput="setZeroAdj(this.value)" class="flex-1" />
-              <button onclick="adjustZero(0.1)" class="px-2.5 py-1 bg-white border border-slate-300 rounded text-xs font-bold hover:bg-slate-100">+0.1%</button>
-            </div>
-          </div>
 
-          <!-- Span Adjust -->
-          <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 space-y-2">
-            <div class="flex justify-between text-xs">
-              <span class="font-semibold text-slate-700">Pelaras SPAN (Kecerunan URV)</span>
-              <span id="span-adj-label" class="font-mono-num font-bold text-slate-800">100.00%</span>
+            <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 space-y-2">
+              <div class="flex justify-between text-xs">
+                <span class="font-semibold text-slate-700">Pelaras ZERO (Anjakan LRV)</span>
+                <span id="zero-adj-label" class="font-mono-num font-bold text-slate-800">0.00%</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="adjustZero(-0.1)" class="px-2.5 py-1 bg-white border border-slate-300 rounded text-xs font-bold hover:bg-slate-100">-0.1%</button>
+                <input id="zero-slider" type="range" min="-10" max="10" step="0.05" value="0" oninput="setZeroAdj(this.value)" class="flex-1" />
+                <button onclick="adjustZero(0.1)" class="px-2.5 py-1 bg-white border border-slate-300 rounded text-xs font-bold hover:bg-slate-100">+0.1%</button>
+              </div>
             </div>
-            <div class="flex items-center gap-2">
-              <button onclick="adjustSpan(-0.1)" class="px-2.5 py-1 bg-white border border-slate-300 rounded text-xs font-bold hover:bg-slate-100">-0.1%</button>
-              <input id="span-slider" type="range" min="85" max="115" step="0.05" value="100" oninput="setSpanAdj(this.value)" class="flex-1" />
-              <button onclick="adjustSpan(0.1)" class="px-2.5 py-1 bg-white border border-slate-300 rounded text-xs font-bold hover:bg-slate-100">+0.1%</button>
+
+            <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 space-y-2">
+              <div class="flex justify-between text-xs">
+                <span class="font-semibold text-slate-700">Pelaras SPAN (Kecerunan URV)</span>
+                <span id="span-adj-label" class="font-mono-num font-bold text-slate-800">100.00%</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="adjustSpan(-0.1)" class="px-2.5 py-1 bg-white border border-slate-300 rounded text-xs font-bold hover:bg-slate-100">-0.1%</button>
+                <input id="span-slider" type="range" min="85" max="115" step="0.05" value="100" oninput="setSpanAdj(this.value)" class="flex-1" />
+                <button onclick="adjustSpan(0.1)" class="px-2.5 py-1 bg-white border border-slate-300 rounded text-xs font-bold hover:bg-slate-100">+0.1%</button>
+              </div>
             </div>
           </div>
         </div>
@@ -304,9 +359,9 @@
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
           <div class="flex items-center gap-2">
             <span class="px-2 py-0.5 rounded text-xs font-bold bg-indigo-100 text-indigo-800">ISO/IEC 17025</span>
-            <h3 class="font-bold text-slate-800 text-sm">3. Maklumat Sijil, Persekitaran & Kebolehkesanan (Traceability)</h3>
+            <h3 class="font-bold text-slate-800 text-sm">Maklumat Sijil, Persekitaran & Kebolehkesanan (Traceability)</h3>
           </div>
-          <span class="text-xs font-mono-num text-slate-500">Page 1 of 1 | Sijil Kalibrasi Rasmi</span>
+          <span id="header-cert-ref" class="text-xs font-mono-num text-slate-500">JMTI/CAL/2026/001 | Page 1 of 1</span>
         </div>
 
         <!-- Row 0: Certificate Number & Page Control -->
@@ -345,14 +400,14 @@
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Disemak & Disahkan Oleh</label>
-            <input id="meta-verifier" type="text" placeholder="cth: Ts. Mohd Gadaffi" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <input id="meta-verifier" type="text" placeholder="cth: Mohd Gadaffi bin Zamberi" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
         </div>
 
         <!-- Row 2: Reference Standard Traceability & Uncertainty & Environment -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 pt-1">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">No. Siri Alat Rujukan (Std)</label>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Alat Rujukan & No. Siri (Std)</label>
             <input id="meta-ref-sn" type="text" value="FLUKE-754-9021" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
           <div>
@@ -453,46 +508,46 @@
 const MODULES = {
   pressure: {
     badge: 'PEMBOLEHUBAH 1: TEKANAN',
-    title: 'Simulator Kalibrasi Tekanan (Pressure)',
+    title: 'Kalibrasi Tekanan (Pressure)',
     subtitle: 'Bandingkan kalibrasi mekanikal Bourdon Tube Gauge dengan pemancar elektronik 4–20 mA.',
     instruments: [
-      { id: 'p_gauge', name: 'Bourdon Tube Pressure Gauge (0–10 bar, Tanpa Transmitter)', type: 'gauge', min: 0, max: 10, unit: 'bar', tol: 1.0, refModel: 'Deadweight Tester DWT-10' },
-      { id: 'p_tx', name: 'Pressure Transmitter (0–10 bar → 4–20 mA)', type: 'tx', min: 0, max: 10, unit: 'bar', tol: 0.5, refModel: 'Fluke 754 + 750P06' }
+      { id: 'p_gauge', name: 'Bourdon Tube Pressure Gauge (Local Gauge, Tanpa Transmitter)', type: 'gauge', min: 0, max: 10, unit: 'bar', tol: 1.0, refModel: 'Deadweight Tester DWT-10' },
+      { id: 'p_tx', name: 'Pressure Transmitter (4–20 mA Output)', type: 'tx', min: 0, max: 10, unit: 'bar', tol: 0.5, refModel: 'Fluke 754 + 750P06' }
     ]
   },
   temperature: {
     badge: 'PEMBOLEHUBAH 2: SUHU',
-    title: 'Simulator Kalibrasi Suhu (Temperature)',
+    title: 'Kalibrasi Suhu (Temperature)',
     subtitle: 'Ujian Dry-Block Calibrator bagi Bimetallic Dial Gauge, RTD Pt100, dan Thermocouple Type K.',
     instruments: [
-      { id: 't_gauge', name: 'Bimetallic Temperature Gauge (0–200 °C, Tanpa Transmitter)', type: 'gauge', min: 0, max: 200, unit: '°C', tol: 1.0, refModel: 'Fluke 9142 Dry-Well' },
-      { id: 't_rtd', name: 'RTD Pt100 + Temp Transmitter (0–200 °C → 4–20 mA)', type: 'tx', min: 0, max: 200, unit: '°C', tol: 0.5, sensor: 'rtd', refModel: 'Fluke 9142 + Fluke 754' },
-      { id: 't_tc', name: 'Thermocouple Type K + Transmitter (0–800 °C → 4–20 mA)', type: 'tx', min: 0, max: 800, unit: '°C', tol: 0.5, sensor: 'tc', refModel: 'Fluke 9144 + Fluke 754' }
+      { id: 't_gauge', name: 'Bimetallic Temperature Gauge (Local Dial, Tanpa Transmitter)', type: 'gauge', min: 0, max: 200, unit: '°C', tol: 1.0, refModel: 'Fluke 9142 Dry-Well' },
+      { id: 't_rtd', name: 'RTD Pt100 + Temp Transmitter (4–20 mA Output)', type: 'tx', min: 0, max: 200, unit: '°C', tol: 0.5, sensor: 'rtd', refModel: 'Fluke 9142 + Fluke 754' },
+      { id: 't_tc', name: 'Thermocouple Type K + Transmitter (4–20 mA Output)', type: 'tx', min: 0, max: 800, unit: '°C', tol: 0.5, sensor: 'tc', refModel: 'Fluke 9144 + Fluke 754' }
     ]
   },
   level: {
     badge: 'PEMBOLEHUBAH 3: PARAS',
-    title: 'Simulator Kalibrasi Paras (Level & DP Transmitter)',
+    title: 'Kalibrasi Paras (Level & DP Transmitter)',
     subtitle: 'Meliputi Sight Glass Gauge dan DP Transmitter (Open Tank, Dry Leg, dan Wet Leg dengan SG).',
     instruments: [
-      { id: 'l_gauge', name: 'Sight Glass / Magnetic Level Gauge (0–2000 mm, Tanpa Transmitter)', type: 'gauge', min: 0, max: 2000, unit: 'mm', tol: 1.0, refModel: 'Steel Reference Tape 3m', extra: { label: 'Specific Gravity (SG)', val: 1.0 } },
-      { id: 'l_open', name: 'DP Level Transmitter — Open Tank (0–2000 mmH₂O → 4–20 mA)', type: 'tx', min: 0, max: 2000, unit: 'mm', tol: 0.5, leg: 'open', refModel: 'Fluke 754 + 750P04', extra: { label: 'Specific Gravity (SG)', val: 1.0 } },
-      { id: 'l_wet', name: 'DP Level Transmitter — Closed Wet Leg (0–2000 mm → 4–20 mA)', type: 'tx', min: 0, max: 2000, unit: 'mm', tol: 0.5, leg: 'wet', refModel: 'Fluke 754 + 750P04', extra: { label: 'Specific Gravity (SG)', val: 1.0 } }
+      { id: 'l_gauge', name: 'Sight Glass / Magnetic Level Gauge (Tanpa Transmitter)', type: 'gauge', min: 0, max: 2000, unit: 'mm', tol: 1.0, refModel: 'Steel Reference Tape 3m', extra: { label: 'Specific Gravity (SG)', val: 1.0 } },
+      { id: 'l_open', name: 'DP Level Transmitter — Open Tank (4–20 mA Output)', type: 'tx', min: 0, max: 2000, unit: 'mm', tol: 0.5, leg: 'open', refModel: 'Fluke 754 + 750P04', extra: { label: 'Specific Gravity (SG)', val: 1.0 } },
+      { id: 'l_wet', name: 'DP Level Transmitter — Closed Wet Leg (4–20 mA Output)', type: 'tx', min: 0, max: 2000, unit: 'mm', tol: 0.5, leg: 'wet', refModel: 'Fluke 754 + 750P04', extra: { label: 'Specific Gravity (SG)', val: 1.0 } }
     ]
   },
   flow: {
     badge: 'PEMBOLEHUBAH 4: ALIRAN',
-    title: 'Simulator Kalibrasi Aliran (Rotameter & DP Orifice)',
+    title: 'Kalibrasi Aliran (Rotameter & DP Orifice)',
     subtitle: 'Pelajari hubungan kuasa dua (Q ∝ √ΔP) pada Orifice Plate berbanding bacaan terus Rotameter.',
     instruments: [
-      { id: 'f_rota', name: 'Variable Area Flowmeter / Rotameter (0–100 m³/h, Tanpa Transmitter)', type: 'gauge', min: 0, max: 100, unit: 'm³/h', tol: 1.5, refModel: 'Master Coriolis Meter' },
-      { id: 'f_sqrt', name: 'DP Orifice Flowmeter — Mod Square Root (0–100 m³/h → 4–20 mA)', type: 'tx', min: 0, max: 100, unit: 'm³/h', tol: 0.5, flowMode: 'sqrt', refModel: 'Fluke 754 + 750P04' },
-      { id: 'f_lin', name: 'DP Orifice Flowmeter — Mod Linear ΔP (0–2500 mmH₂O → 4–20 mA)', type: 'tx', min: 0, max: 100, unit: 'm³/h', tol: 0.5, flowMode: 'linear', refModel: 'Fluke 754 + 750P04' }
+      { id: 'f_rota', name: 'Variable Area Flowmeter / Rotameter (Tanpa Transmitter)', type: 'gauge', min: 0, max: 100, unit: 'm³/h', tol: 1.5, refModel: 'Master Coriolis Meter' },
+      { id: 'f_sqrt', name: 'DP Orifice Flowmeter — Mod Square Root (4–20 mA Output)', type: 'tx', min: 0, max: 100, unit: 'm³/h', tol: 0.5, flowMode: 'sqrt', refModel: 'Fluke 754 + 750P04' },
+      { id: 'f_lin', name: 'DP Orifice Flowmeter — Mod Linear ΔP (4–20 mA Output)', type: 'tx', min: 0, max: 100, unit: 'm³/h', tol: 0.5, flowMode: 'linear', refModel: 'Fluke 754 + 750P04' }
     ]
   },
   valve: {
     badge: 'FINAL CONTROL ELEMENT',
-    title: 'Simulator Kalibrasi Control Valve & I/P Transducer',
+    title: 'Kalibrasi Control Valve & I/P Transducer',
     subtitle: 'Penentukuran pergerakan valve stroke (0–100%) daripada isyarat kawalan 4–20 mA ke 3–15 psi.',
     instruments: [
       { id: 'v_ato', name: 'Pneumatic Control Valve — Air-to-Open / Fail-Close (4–20 mA → 0–100%)', type: 'valve', min: 4, max: 20, unit: 'mA', tol: 1.0, action: 'ATO', refModel: 'Fluke 754 + Dial Indicator', extra: { label: 'Stiction / Deadband (%)', val: 0.4 } },
@@ -502,8 +557,13 @@ const MODULES = {
 };
 
 let state = {
+  appMode: 'sim', // 'sim' or 'actual'
   module: 'portal',
   instIndex: 0,
+  customMin: 0,
+  customMax: 10,
+  customUnit: 'bar',
+  customTol: 0.5,
   inputPct: 0,
   direction: 'up',
   zeroAdj: 0,
@@ -516,6 +576,17 @@ let state = {
 
 let errorChart = null;
 const SETPOINTS = [0, 25, 50, 75, 100];
+
+function getActiveInst() {
+  const base = MODULES[state.module].instruments[state.instIndex];
+  return {
+    ...base,
+    min: state.customMin,
+    max: state.customMax,
+    unit: state.customUnit,
+    tol: state.customTol
+  };
+}
 
 function getRecordKey() {
   const inst = MODULES[state.module].instruments[state.instIndex];
@@ -531,6 +602,43 @@ function ensureRecordStore() {
     };
   }
   return state.records[key];
+}
+
+// ================= APP MODE SWITCHING (SIM vs ACTUAL) =================
+function setAppMode(mode) {
+  state.appMode = mode;
+  const simBtn = document.getElementById('mode-sim-btn');
+  const actBtn = document.getElementById('mode-actual-btn');
+  const simWrap = document.getElementById('simulation-only-wrapper');
+  const actBanner = document.getElementById('actual-mode-banner');
+
+  if (mode === 'sim') {
+    simBtn.className = 'px-3.5 py-2 rounded-lg bg-sky-600 text-white shadow-sm transition';
+    actBtn.className = 'px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition';
+    simWrap.classList.remove('hidden');
+    actBanner.classList.add('hidden');
+  } else {
+    actBtn.className = 'px-3.5 py-2 rounded-lg bg-emerald-600 text-white shadow-sm transition';
+    simBtn.className = 'px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition';
+    simWrap.classList.add('hidden');
+    actBanner.classList.remove('hidden');
+  }
+  renderTable();
+}
+
+function onRangeConfigChange() {
+  const lrv = parseFloat(document.getElementById('cfg-lrv').value);
+  const urv = parseFloat(document.getElementById('cfg-urv').value);
+  const unit = document.getElementById('cfg-unit').value.trim() || 'unit';
+  const tol = parseFloat(document.getElementById('cfg-tol').value);
+
+  if (!isNaN(lrv)) state.customMin = lrv;
+  if (!isNaN(urv) && urv !== lrv) state.customMax = urv;
+  state.customUnit = unit;
+  if (!isNaN(tol) && tol > 0) state.customTol = tol;
+
+  updateSimulation();
+  renderTable();
 }
 
 // ================= NAVIGATION =================
@@ -583,17 +691,29 @@ function syncCertFooter() {
   const certNo = document.getElementById('meta-cert-no').value || 'JMTI/CAL/2026/001';
   const pageNo = document.getElementById('meta-page-no').value || 'Page 1 of 1';
   document.getElementById('footer-cert-ref').textContent = `${certNo} — ${pageNo}`;
+  document.getElementById('header-cert-ref').textContent = `${certNo} | ${pageNo}`;
 }
 
 function changeInstrumentType() {
   state.instIndex = parseInt(document.getElementById('instrument-select').value, 10);
-  const inst = MODULES[state.module].instruments[state.instIndex];
+  const baseInst = MODULES[state.module].instruments[state.instIndex];
+
+  // Sync range config inputs to instrument defaults
+  state.customMin = baseInst.min;
+  state.customMax = baseInst.max;
+  state.customUnit = baseInst.unit;
+  state.customTol = baseInst.tol;
+
+  document.getElementById('cfg-lrv').value = baseInst.min;
+  document.getElementById('cfg-urv').value = baseInst.max;
+  document.getElementById('cfg-unit').value = baseInst.unit;
+  document.getElementById('cfg-tol').value = baseInst.tol.toFixed(2);
 
   const extraBox = document.getElementById('extra-param-box');
-  if (inst.extra) {
+  if (baseInst.extra) {
     extraBox.classList.remove('hidden');
-    document.getElementById('extra-param-label').textContent = inst.extra.label;
-    document.getElementById('extra-param-input').value = inst.extra.val;
+    document.getElementById('extra-param-label').textContent = baseInst.extra.label;
+    document.getElementById('extra-param-input').value = baseInst.extra.val;
   } else {
     extraBox.classList.add('hidden');
   }
@@ -606,20 +726,20 @@ function changeInstrumentType() {
     v_ato: 'FCV-501A', v_atc: 'FCV-501B'
   };
   const tagEl = document.getElementById('meta-tag');
-  if (tagEl && defaultTags[inst.id]) tagEl.value = defaultTags[inst.id];
+  if (tagEl && defaultTags[baseInst.id]) tagEl.value = defaultTags[baseInst.id];
 
   const certEl = document.getElementById('meta-cert-no');
   if (certEl) {
     const year = new Date().getFullYear();
-    certEl.value = `JMTI/CAL/${year}/${(defaultTags[inst.id] || '001').replace('-', '')}`;
+    certEl.value = `JMTI/CAL/${year}/${(defaultTags[baseInst.id] || '001').replace('-', '')}`;
     syncCertFooter();
   }
 
   const refSnEl = document.getElementById('meta-ref-sn');
-  if (refSnEl && inst.refModel) refSnEl.value = `${inst.refModel} (SN-8821)`;
+  if (refSnEl && baseInst.refModel) refSnEl.value = `${baseInst.refModel} (SN-8821)`;
 
   const uncEl = document.getElementById('meta-uncertainty');
-  if (uncEl) uncEl.value = inst.type === 'tx' ? '±0.05% Span' : '±0.20% Span';
+  if (uncEl) uncEl.value = baseInst.type === 'tx' ? '±0.05% Span' : '±0.20% Span';
 
   const dtEl = document.getElementById('meta-datetime');
   if (dtEl && !dtEl.value) {
@@ -639,7 +759,7 @@ document.getElementById('meta-page-no').addEventListener('input', syncCertFooter
 
 // ================= PHYSICS & SIMULATION MATH =================
 function calculatePhysics() {
-  const inst = MODULES[state.module].instruments[state.instIndex];
+  const inst = getActiveInst();
   const pct = state.inputPct;
   const frac = pct / 100;
   const extraVal = parseFloat(document.getElementById('extra-param-input').value) || (inst.extra ? inst.extra.val : 1);
@@ -647,6 +767,7 @@ function calculatePhysics() {
   const refEng = inst.min + frac * (inst.max - inst.min);
   let phyText = `${refEng.toFixed(2)} ${inst.unit}`;
   let processFrac = frac;
+  const spanEng = inst.max - inst.min;
 
   if (state.module === 'temperature') {
     if (inst.sensor === 'rtd') {
@@ -658,19 +779,19 @@ function calculatePhysics() {
       const mv = (refEng - 25) * 0.0406;
       phyText = `${mv.toFixed(2)} mV (Type K, CJC 25°C)`;
     } else {
-      phyText = `Pengembangan Dwilogam (${refEng.toFixed(1)} °C)`;
+      phyText = `Pengembangan Dwilogam (${refEng.toFixed(1)} ${inst.unit})`;
     }
   } else if (state.module === 'level') {
     const sg = Math.max(0.5, Math.min(2.0, extraVal));
-    const headMmH2O = refEng * sg;
+    const headVal = refEng * sg;
     if (inst.leg === 'wet') {
-      const wetLeg = 2200;
-      const dp = headMmH2O - wetLeg;
-      phyText = `ΔP = ${dp.toFixed(1)} mmH₂O (Wet Leg, SG=${sg.toFixed(2)})`;
-      processFrac = (headMmH2O) / 2000;
+      const wetLeg = spanEng * 1.1;
+      const dp = headVal - wetLeg;
+      phyText = `ΔP = ${dp.toFixed(1)} ${inst.unit}H₂O (Wet Leg, SG=${sg.toFixed(2)})`;
+      processFrac = spanEng !== 0 ? (headVal - inst.min) / spanEng : frac;
     } else {
-      phyText = `P_hidro = ${headMmH2O.toFixed(1)} mmH₂O (SG=${sg.toFixed(2)})`;
-      processFrac = headMmH2O / 2000;
+      phyText = `P_hidro = ${headVal.toFixed(1)} ${inst.unit}H₂O (SG=${sg.toFixed(2)})`;
+      processFrac = spanEng !== 0 ? (headVal - inst.min) / spanEng : frac;
     }
   } else if (state.module === 'flow') {
     const dpMax = 2500;
@@ -699,10 +820,10 @@ function calculatePhysics() {
     outUnit = 'mA';
     errPct = ((actualOut - idealOut) / 16) * 100;
   } else if (inst.type === 'gauge') {
-    idealOut = inst.min + processFrac * (inst.max - inst.min);
-    actualOut = inst.min + measuredFrac * (inst.max - inst.min);
+    idealOut = inst.min + processFrac * spanEng;
+    actualOut = inst.min + measuredFrac * spanEng;
     outUnit = inst.unit;
-    errPct = ((actualOut - idealOut) / (inst.max - inst.min)) * 100;
+    errPct = spanEng !== 0 ? ((actualOut - idealOut) / spanEng) * 100 : 0;
   } else if (inst.type === 'valve') {
     const rawIdeal = inst.action === 'ATO' ? (frac * 100) : ((1 - frac) * 100);
     const rawActual = inst.action === 'ATO' ? (measuredFrac * 100) : ((1 - measuredFrac) * 100);
@@ -763,7 +884,8 @@ function updateSimulation() {
 }
 
 function renderDialGaugeSVG(val, min, max, unit) {
-  const frac = Math.max(-0.08, Math.min(1.08, (val - min) / (max - min)));
+  const span = max - min || 1;
+  const frac = Math.max(-0.08, Math.min(1.08, (val - min) / span));
   const angle = -120 + frac * 240;
   const rad = (angle - 90) * Math.PI / 180;
   const x2 = 120 + 48 * Math.cos(rad);
@@ -856,7 +978,7 @@ function injectRandomFault() {
   setRecordMode('asFound');
 }
 
-// ================= TABLE & CHARTS =================
+// ================= TABLE, MANUAL ENTRY & CHARTS =================
 function setRecordMode(mode) {
   state.recordMode = mode;
   document.getElementById('tab-asfound').className = mode === 'asFound'
@@ -886,6 +1008,49 @@ function recordCurrentPoint() {
   renderTable();
 }
 
+function onManualCellChange(pct, dir, rawVal) {
+  const store = ensureRecordStore()[state.recordMode];
+  const row = store.find(r => r.pct === pct);
+  if (!row) return;
+  const parsed = parseFloat(rawVal);
+  row[dir] = isNaN(parsed) ? null : parsed;
+  renderTable();
+}
+
+function fillSampleActualData() {
+  const inst = getActiveInst();
+  const store = ensureRecordStore();
+  const dec = inst.type === 'tx' ? 3 : 2;
+  const spanSize = inst.type === 'tx' ? 16 : (inst.type === 'valve' ? 100 : (inst.max - inst.min));
+
+  SETPOINTS.forEach((pct, i) => {
+    const frac = pct / 100;
+    let idealVal;
+    if (inst.type === 'tx') {
+      const pFrac = (state.module === 'flow' && inst.flowMode === 'linear') ? frac * frac : frac;
+      idealVal = 4 + pFrac * 16;
+    } else if (inst.type === 'valve') {
+      idealVal = inst.action === 'ATO' ? pct : (100 - pct);
+    } else {
+      idealVal = inst.min + frac * (inst.max - inst.min);
+    }
+
+    // Sample As-Found (slightly out of spec at top end)
+    const afErrUp = (-0.4 + i * 0.28) / 100 * spanSize;
+    const afErrDn = (-0.2 + i * 0.31) / 100 * spanSize;
+    store.asFound[i].up = parseFloat((idealVal + afErrUp).toFixed(dec));
+    store.asFound[i].down = parseFloat((idealVal + afErrDn).toFixed(dec));
+
+    // Sample As-Left (within tolerance)
+    const alErrUp = (-0.05 + i * 0.03) / 100 * spanSize;
+    const alErrDn = (0.02 + i * 0.03) / 100 * spanSize;
+    store.asLeft[i].up = parseFloat((idealVal + alErrUp).toFixed(dec));
+    store.asLeft[i].down = parseFloat((idealVal + alErrDn).toFixed(dec));
+  });
+
+  renderTable();
+}
+
 function clearCurrentTable() {
   const store = ensureRecordStore();
   store[state.recordMode] = SETPOINTS.map(p => ({ pct: p, up: null, down: null }));
@@ -895,7 +1060,7 @@ function clearCurrentTable() {
 function computeRowMetrics(inst, row) {
   const frac = row.pct / 100;
   const refVal = inst.min + frac * (inst.max - inst.min);
-  const spanSize = inst.type === 'tx' ? 16 : (inst.type === 'valve' ? 100 : (inst.max - inst.min));
+  const spanSize = inst.type === 'tx' ? 16 : (inst.type === 'valve' ? 100 : (inst.max - inst.min)) || 1;
 
   let idealVal;
   if (inst.type === 'tx') {
@@ -921,13 +1086,14 @@ function computeRowMetrics(inst, row) {
 }
 
 function renderTable() {
-  const inst = MODULES[state.module].instruments[state.instIndex];
+  const inst = getActiveInst();
   const store = ensureRecordStore()[state.recordMode];
   const tbody = document.getElementById('cal-table-body');
   tbody.innerHTML = '';
 
   const dec = inst.type === 'tx' ? 3 : 2;
   const outUnit = inst.type === 'tx' ? 'mA' : (inst.type === 'valve' ? '%' : inst.unit);
+  const stepAttr = inst.type === 'tx' ? '0.001' : '0.01';
 
   const upErrs = [];
   const downErrs = [];
@@ -944,13 +1110,24 @@ function renderTable() {
       statusHtml = '<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">GAGAL</span>';
     }
 
+    let upCellHtml, downCellHtml;
+    if (state.appMode === 'actual') {
+      const upValStr = row.up !== null ? row.up : '';
+      const dnValStr = row.down !== null ? row.down : '';
+      upCellHtml = `<input type="number" step="${stepAttr}" value="${upValStr}" placeholder="${m.idealVal.toFixed(dec)}" onchange="onManualCellChange(${row.pct}, 'up', this.value)" class="w-24 border border-sky-300 bg-sky-50/50 focus:bg-white rounded px-1.5 py-1 text-sky-900 font-mono-num text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />`;
+      downCellHtml = `<input type="number" step="${stepAttr}" value="${dnValStr}" placeholder="${m.idealVal.toFixed(dec)}" onchange="onManualCellChange(${row.pct}, 'down', this.value)" class="w-24 border border-indigo-300 bg-indigo-50/50 focus:bg-white rounded px-1.5 py-1 text-indigo-900 font-mono-num text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />`;
+    } else {
+      upCellHtml = `<span class="text-sky-700">${row.up !== null ? row.up.toFixed(dec) : '—'}</span>`;
+      downCellHtml = `<span class="text-indigo-700">${row.down !== null ? row.down.toFixed(dec) : '—'}</span>`;
+    }
+
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td class="py-2 px-2 font-bold">${row.pct}%</td>
       <td class="py-2 px-2">${m.refVal.toFixed(2)} ${inst.unit}</td>
       <td class="py-2 px-2">${m.idealVal.toFixed(dec)} ${outUnit}</td>
-      <td class="py-2 px-2 text-sky-700">${row.up !== null ? row.up.toFixed(dec) : '—'}</td>
-      <td class="py-2 px-2 text-indigo-700">${row.down !== null ? row.down.toFixed(dec) : '—'}</td>
+      <td class="py-2 px-2">${upCellHtml}</td>
+      <td class="py-2 px-2">${downCellHtml}</td>
       <td class="py-2 px-2 text-slate-600">${m.hystPct !== null ? m.hystPct.toFixed(2) + '%' : '—'}</td>
       <td class="py-2 px-2 font-bold ${m.maxErr !== null && Math.abs(m.maxErr) > inst.tol ? 'text-rose-600' : 'text-slate-700'}">
         ${m.maxErr !== null ? (m.maxErr >= 0 ? '+' : '') + m.maxErr.toFixed(2) + '%' : '—'}
@@ -1024,10 +1201,11 @@ function updateChart(upErrs, downErrs, tol) {
 }
 
 function exportCSV() {
-  const inst = MODULES[state.module].instruments[state.instIndex];
+  const inst = getActiveInst();
   const store = ensureRecordStore();
   const dec = inst.type === 'tx' ? 3 : 2;
   const outUnit = inst.type === 'tx' ? 'mA' : (inst.type === 'valve' ? '%' : inst.unit);
+  const modeLabel = state.appMode === 'actual' ? 'MAKMAL SEBENAR (ACTUAL LAB)' : 'SIMULASI MAYA';
 
   const certNo = (document.getElementById('meta-cert-no').value || 'JMTI/CAL/2026/001').replace(/,/g, ' ');
   const pageNo = (document.getElementById('meta-page-no').value || 'Page 1 of 1').replace(/,/g, ' ');
@@ -1047,9 +1225,10 @@ function exportCSV() {
 
   let csv = `SIJIL KALIBRASI INSTRUMEN (ISO/IEC 17025) - INSTRUMENT & CALIBRATION\n`;
   csv += `Organisasi Pengeluar,"${orgName}",Penomboran Halaman,${pageNo}\n`;
-  csv += `Nombor Sijil (Certificate No.),${certNo},Tarikh & Masa Ujian,${nowStr}\n`;
-  csv += `Tarikh Kalibrasi Seterusnya,${nextDate},Tag Instrumen UUT / No. Siri,${tag}\n`;
-  csv += `Jenis Instrumen,"${inst.name}",Unit Output,${outUnit}\n`;
+  csv += `Nombor Sijil (Certificate No.),${certNo},Kaedah Pelaksanaan,${modeLabel}\n`;
+  csv += `Tarikh & Masa Ujian,${nowStr},Tarikh Kalibrasi Seterusnya,${nextDate}\n`;
+  csv += `Tag Instrumen UUT / No. Siri,${tag},Jenis Instrumen,"${inst.name}"\n`;
+  csv += `Julat Kalibrasi UUT,${inst.min} hingga ${inst.max} ${inst.unit},Unit Output,${outUnit}\n`;
   csv += `Alat Rujukan (Traceability),${refSn},Tarikh Luput Alat Rujukan,${refDue}\n`;
   csv += `Had Toleransi UUT,±${inst.tol}% Span,Ketidakpastian Pengukuran (k=2),${uncertainty}\n`;
   csv += `Suhu Bilik (°C),${ambTemp},Kelembapan Relatif (% RH),${ambRh}\n`;
